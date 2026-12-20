@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flagstaff T12BH service model</title>
-<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, specifications by model year and sources. Technical drawing style.">
+<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, a staged upgrade plan, specifications by model year and sources. Technical drawing style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -246,12 +246,23 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
 <section>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-t="sched">Maintenance schedule</button>
+    <button role="tab" aria-selected="false" data-t="up">Upgrades</button>
     <button role="tab" aria-selected="false" data-t="specs">Specs by year</button>
     <button role="tab" aria-selected="false" data-t="setup">Set-up and fold-down</button>
     <button role="tab" aria-selected="false" data-t="src">Sources and gaps</button>
   </div>
   <div class="pane" id="p-sched">
     <div class="tw"><table><thead><tr><th>When</th><th>Job</th><th>Part</th></tr></thead><tbody id="schedBody"></tbody></table></div>
+  </div>
+  <div class="pane" id="p-up" hidden>
+    <p>A two-season plan: make the existing systems trustworthy first, then extend time off hookups, then add comfort. Costs are rough parts ballparks, not quotes.</p>
+    <div class="tw"><table><thead><tr><th>Stage</th><th>Upgrade</th><th>Why</th><th>Rough cost</th><th>Part</th></tr></thead><tbody id="upBody"></tbody></table></div>
+    <h2 style="margin-top:16px">Skip or be careful with</h2>
+    <ul style="margin:0;padding-left:18px;max-width:75ch">
+      <li><b>More roof solar.</b> Every panel adds weight the lift assist has to carry and every mount is another leak point. Go portable first.</li>
+      <li><b>12 V compressor fridge swap.</b> A real gain off hookups, but the cut-out and venting differ. Worth it only after the battery and solar are sorted.</li>
+      <li><b>Anything heavy ahead of the axle.</b> Cargo capacity is only about 1,000 to 1,200 lb, and the deck, battery and propane all sit on the tongue.</li>
+    </ul>
   </div>
   <div class="pane" id="p-specs" hidden>
     <p>Weights moved around over the production run. The sticker on the trailer (usually on the street side front corner or inside a cabinet door) overrides everything here.</p>
@@ -594,6 +605,32 @@ $("#fold").onclick=()=>{const o=$("#side").classList.toggle("open");$("#fold").t
 
 // schedule + tabs
 $("#schedBody").innerHTML=SCHED.map((r,i)=>`<tr><td class="when">${i&&SCHED[i-1][0]===r[0]?"":r[0]}</td><td>${r[1]}</td><td><button class="lk" data-id="${r[2]}">${C[r[2]].n}</button></td></tr>`).join("");
+const UP=[
+["Season 1: baseline and safety","Reseal and inspect the shell","Water is what kills these trailers. Redo cracked sealant at every seam, hinge line and solar mount; condition the bulb seals.","$50","roofpanels"],
+["Season 1: baseline and safety","Replace the LP, CO and smoke detectors","The original propane detector is almost certainly past its 5 to 7 year life.","$70","detectors"],
+["Season 1: baseline and safety","Audit the solar install","Fuse at the battery, slack loop at the roof hinge, mounts bonded or backed.","$20–40","solar"],
+["Season 1: baseline and safety","Battery monitor with a shunt","Shows what the solar delivers and what each appliance draws, so later choices rest on numbers.","$50–130","battery"],
+["Season 1: baseline and safety","Running gear refresh","Repack bearings, inspect brakes, replace tires over five or six years old.","varies","axle"],
+["Season 1: baseline and safety","Tire pressure monitor","Early warning of a slow leak on a single-axle trailer.","$60","tires"],
+["Season 1: baseline and safety","Battery disconnect switch","Stops the detector and stereo draining the battery in storage.","$15","battery"],
+["Season 1: baseline and safety","Surge protector or EMS","Protects the converter, Cool Cat and fridge board from bad campground power.","$80–250","inlet"],
+["Season 2: off hookups","Lithium battery, 100 Ah LiFePO4","About double the usable capacity of a group 27 at half the weight, which also helps tongue weight.","$200–350","battery"],
+["Season 2: off hookups","Lithium-profile converter","Needed if the existing converter has no lithium charge profile.","$150–200","converter"],
+["Season 2: off hookups","MPPT charge controller","Gets more from the panel in cool weather and partial shade, if the current one is PWM.","$80–150","solar"],
+["Season 2: off hookups","Portable panel port","An Anderson or SAE plug at the tongue lets the trailer sit in shade with a folding panel in the sun.","$20 plus panel","solar"],
+["Season 2: off hookups","Small inverter, 300 to 1,000 W","Laptops, chargers, a CPAP. Not the microwave or Cool Cat.","$80–250","micro"],
+["Season 2: off hookups","Soft-start on the Cool Cat","Lets a 2,000 W class generator start the air conditioner.","$250–300","coolcat"],
+["Comfort, any time","Reflective window and roof-window inserts","A-frames gain and lose a lot of heat through the glazing.","$30","vents"],
+["Comfort, any time","Vent cover over the roof fan","Run the fan in rain.","$40","vents"],
+["Comfort, any time","Fridge vent fan","Helps an absorption fridge noticeably in hot weather.","$25","fridge"],
+["Comfort, any time","Quiet the water pump","Flexible hoses, a rubber mount and a small accumulator tank.","$50","pump"],
+["Comfort, any time","Slats or mesh under the mattress","Stops condensation under the bed in cold weather.","$40–100","bed"],
+["Comfort, any time","Drill adapter for the stabilizer jacks","The most set-up time saved per dollar.","$10","jacks"],
+["Comfort, any time","Cargo box or generator tray on the deck","Lockable storage. Weigh the tongue afterward.","$100–300","deck"],
+["Comfort, any time","12 V and USB outlets at the bed and dinette","Fed from spare fuse positions.","$30","converter"]
+];
+$("#upBody").innerHTML=UP.map((r,i)=>`<tr><td class="when">${i&&UP[i-1][0]===r[0]?"":r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="n">${r[3]}</td><td><button class="lk" data-id="${r[4]}">${C[r[4]].n}</button></td></tr>`).join("");
+$("#upBody").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){pick(b.dataset.id);$("#card").scrollIntoView({behavior:"smooth",block:"nearest"})}});
 $("#schedBody").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){pick(b.dataset.id);$("#card").scrollIntoView({behavior:"smooth",block:"nearest"})}});
 $$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".pane").forEach(p=>p.hidden=p.id!=="p-"+b.dataset.t)});
 
