@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagstaff T12BH service model</title>
+<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, specifications by model year and sources. Technical drawing style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a shop-manual sheet. Drawing on the left, the selected part's data card on the right, reference tables below. */
+:root{
+  --paper:#eef1f0; --panel:#ffffff; --ink:#17232b; --muted:#566670; --line:#c3ccd0; --accent:#0f5c7a;
+  --dc:#c8401e; --ac:#7a3fb0; --solar:#2c8339; --lp:#a87200; --water:#1f6fd0; --chassis:#55606a; --shell:#96583c;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#10181d; --panel:#18232a; --ink:#e4ecef; --muted:#94a4ac; --line:#34444d; --accent:#62bcd9;
+    --dc:#ff7d58; --ac:#bb90f2; --solar:#62cb70; --lp:#e6b43c; --water:#68aaff; --chassis:#a6b2bb; --shell:#d69c82;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#10181d; --panel:#18232a; --ink:#e4ecef; --muted:#94a4ac; --line:#34444d; --accent:#62bcd9;
+  --dc:#ff7d58; --ac:#bb90f2; --solar:#62cb70; --lp:#e6b43c; --water:#68aaff; --chassis:#a6b2bb; --shell:#d69c82;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px}
+h1{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
+h1 small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:6px;text-transform:uppercase}
+.hfacts{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.hfacts b{color:var(--ink);font-weight:500}
+h2{font-family:var(--display);font-weight:600;font-size:24px;margin:0 0 8px;text-wrap:balance}
+h3{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+p{margin:0 0 8px;max-width:68ch}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;font-size:14px}
+.note p{margin:0;max-width:none}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--panel);border:1px solid var(--line);min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid var(--line);align-items:center}
+.bar .sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{background:transparent;border:0;padding:5px 12px;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.02em}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--k,var(--muted));display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--k,var(--ink));box-shadow:inset 0 0 0 1px var(--k,var(--ink));font-weight:600}
+.ghost{background:transparent;border:1px solid var(--ink);padding:4px 12px;font-family:var(--display);font-weight:600;font-size:16px}
+.draw{overflow-x:auto}
+.draw svg{display:block;width:100%;min-width:760px;height:auto}
+.cap{padding:8px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+/* drawing */
+svg text{font-family:var(--mono);font-size:10.5px;fill:var(--ink)}
+svg .dim{fill:var(--muted);font-size:10px}
+svg .big{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:.04em}
+.o{fill:none;stroke:var(--ink);stroke-width:1.4}
+.f{fill:var(--panel);stroke:var(--ink);stroke-width:1.4}
+.tint{fill:color-mix(in srgb,var(--accent) 9%,var(--panel));stroke:var(--ink);stroke-width:1.4}
+.hid{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+.thin{stroke:var(--muted);stroke-width:1;fill:none}
+.c{cursor:pointer;transition:opacity .2s}
+.c:hover .f,.c:hover .tint,.c:hover .o,.c:hover .hid{stroke:var(--accent);stroke-width:2.4}
+.c.sel .f,.c.sel .tint,.c.sel .o,.c.sel .hid{stroke:var(--accent);stroke-width:3}
+.c.sel .f,.c.sel .tint{fill:color-mix(in srgb,var(--accent) 22%,var(--panel))}
+.c.sel text{fill:var(--accent);font-weight:500}
+svg[data-layer]:not([data-layer="all"]) .c:not(.in){opacity:.22}
+.route{display:none;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.route text{stroke:none;font-size:10px}
+svg[data-layer="dc"] .route.dc,svg[data-layer="ac"] .route.ac,svg[data-layer="solar"] .route.solar,svg[data-layer="lp"] .route.lp,svg[data-layer="water"] .route.water{display:block}
+.route.dc{stroke:var(--dc)} .route.dc text{fill:var(--dc)}
+.route.ac{stroke:var(--ac)} .route.ac text{fill:var(--ac)}
+.route.solar{stroke:var(--solar)} .route.solar text{fill:var(--solar)}
+.route.lp{stroke:var(--lp)} .route.lp text{fill:var(--lp)}
+.route.water{stroke:var(--water)} .route.water text{fill:var(--water)}
+.dash{stroke-dasharray:7 5}
+.dot{stroke-dasharray:1 6}
+#side .rpf{transform-origin:598px 255px;transition:transform .9s ease}
+#side .rpr{transform-origin:80px 262px;transition:transform .9s ease}
+#side.open .rpf{transform:rotate(36.9deg)}
+#side.open .rpr{transform:rotate(-36.9deg)}
+#side .tri{opacity:0;transition:opacity .35s}
+#side.open .tri{opacity:1;transition:opacity .5s .7s}
+@media (prefers-reduced-motion:reduce){#side .rpf,#side .rpr,#side .tri{transition:none}}
+[hidden]{display:none!important}
+/* card */
+.card{padding:14px 16px 16px;position:sticky;top:8px}
+@media (max-width:900px){.card{position:static}}
+.card h2{font-size:28px;line-height:1.05;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-family:var(--mono);font-size:11px;padding:2px 8px;border:1px solid var(--k,var(--line));color:var(--k,var(--muted));border-radius:3px}
+.conf{font-size:12.5px;padding:6px 10px;border:1px dashed var(--line);margin-bottom:6px}
+.conf b{font-weight:600}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+dl.facts dt{color:var(--muted)} dl.facts dd{margin:0}
+textarea{width:100%;min-height:70px;font:inherit;font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:8px;resize:vertical}
+.idx{padding:10px 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
+.idx button{background:transparent;border:1px solid var(--line);padding:2px 9px;font-size:12.5px;border-left:4px solid var(--k,var(--line))}
+.idx button.sel{background:var(--ink);color:var(--panel);border-color:var(--ink);border-left-color:var(--k)}
+.idx button.off{opacity:.35}
+/* reference */
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--ink)}
+.tabs button{background:transparent;border:0;padding:8px 16px;font-family:var(--display);font-weight:600;font-size:19px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--panel)}
+.pane{background:var(--panel);border:1px solid var(--line);border-top:0;padding:16px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-size:13px}
+.when{font-family:var(--display);font-weight:600;font-size:18px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.cols ul{margin:0;padding-left:18px}.cols li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><small>Forest River · Flagstaff Hard Side · A-frame folding camper</small>T12BH service model</h1>
+  <div class="hfacts">
+    <span>Box <b>12 ft</b></span><span>Closed <b>19 ft 2 in × 60 in high</b></span><span>Dry <b>≈1,950–2,270 lb</b> by year</span><span>Built <b>2012–2018</b></span><span>Sleeps <b>4</b></span>
+  </div>
+</header>
+
+<div class="note"><p><b>How to read this.</b> Layout and equipment come from Forest River's 2013 Flagstaff brochure and later spec listings. Forest River does not publish wiring or plumbing drawings for these campers, so line routes are schematic and some locations are marked "confirm on the trailer". Each part's card says which is which. Tell me the model year and what you find on the data plates and I can tighten it up.</p></div>
+
+<div class="main">
+  <section class="sheet" aria-label="Drawings">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="View">
+        <button id="vPlan" aria-pressed="true">Floor plan</button><button id="vSide" aria-pressed="false">Side view</button>
+      </div>
+      <button class="ghost" id="fold" hidden>Fold it down</button>
+      <span class="sp"></span>
+    </div>
+    <div class="bar" id="layers" role="group" aria-label="System layer"></div>
+
+    <div class="draw" id="planWrap">
+    <svg id="plan" viewBox="0 0 1000 520" data-layer="all" role="img" aria-label="Floor plan of the T12BH seen from above, rear at left, tow end at right">
+      <text x="80" y="40" class="big">REAR</text><text x="905" y="40" class="big" text-anchor="end">TOW END →</text>
+      <text x="339" y="78" text-anchor="middle" class="dim">STREET SIDE (driver side, left when towing)</text>
+      <text x="150" y="436" text-anchor="middle" class="dim">CURB SIDE (door side)</text>
+      <path class="thin" d="M80 492H598M80 486v12M598 486v12"/><text x="339" y="508" text-anchor="middle" class="dim">12 ft box</text>
+      <path class="thin" d="M598 492H700M700 486v12"/><text x="649" y="508" text-anchor="middle" class="dim">28 in deck</text>
+
+      <!-- frame + tongue -->
+      <g class="c" data-id="frame"><path class="hid" d="M92 124H586V398H92Z"/><text x="110" y="392" class="dim">frame + floor</text></g>
+      <g class="c" data-id="tongue"><path class="o" d="M700 150L905 254V268L700 372"/><rect class="f" x="893" y="249" width="26" height="24" rx="5"/><circle class="f" cx="852" cy="261" r="9"/><text x="925" y="246">2 in coupler</text><text x="842" y="288" class="dim">jack</text></g>
+      <g class="c" data-id="sevenway"><path class="o" d="M905 273q20 30 44 22"/><circle class="f" cx="953" cy="294" r="7"/><text x="900" y="322">7-way plug</text></g>
+      <g class="c" data-id="deck"><path class="tint" d="M598 110H676L700 150V372L676 412H598Z"/><path class="thin" d="M610 130V392M625 122V400M640 116V406M655 112V410M670 112V410M685 132V390"/><text x="606" y="256">front deck</text><text x="606" y="269" class="dim">28 × 84</text></g>
+      <g class="c" data-id="lp"><circle class="f" cx="738" cy="238" r="20"/><circle class="f" cx="738" cy="284" r="20"/><text x="724" y="204">LP ×2</text></g>
+      <g class="c" data-id="battery"><rect class="f" x="768" y="244" width="36" height="34"/><text x="772" y="265">BATT</text></g>
+
+      <!-- box -->
+      <rect class="o" x="80" y="110" width="518" height="302" style="stroke-width:2.6"/>
+      <g class="c" data-id="bed"><rect class="tint" x="84" y="114" width="190" height="294"/><text x="130" y="255">54 × 80</text><text x="118" y="270">flip-up bed</text><path class="hid" d="M92 122h150v52H92z"/><text x="98" y="152" class="dim">½ sliding tray under</text></g>
+      <g class="c" data-id="freshtank"><rect class="hid" x="236" y="300" width="120" height="76"/><text x="244" y="330" class="dim">fresh tank</text><text x="244" y="343" class="dim">26 gal, under floor</text></g>
+      <g class="c" data-id="coolcat"><rect class="f" x="278" y="114" width="52" height="50"/><text x="283" y="136">Cool</text><text x="283" y="149">Cat</text></g>
+      <rect class="f" x="332" y="114" width="104" height="70"/>
+      <g class="c" data-id="sink"><rect class="f" x="338" y="120" width="38" height="32" rx="5"/><text x="344" y="140">sink</text></g>
+      <g class="c" data-id="stove"><rect class="f" x="382" y="118" width="50" height="34"/><circle class="o" cx="394" cy="128" r="5"/><circle class="o" cx="412" cy="128" r="5"/><circle class="o" cx="403" cy="143" r="5"/><text x="384" y="108" class="dim">stove</text></g>
+      <g class="c" data-id="fridge"><rect class="hid" x="382" y="156" width="50" height="26"/><text x="388" y="173">fridge</text></g>
+      <g class="c" data-id="pump"><circle class="hid" cx="346" cy="206" r="10"/><text x="328" y="232" class="dim">pump ?</text></g>
+      <g class="c" data-id="dinette"><rect class="tint" x="438" y="114" width="54" height="294"/><rect class="tint" x="544" y="114" width="50" height="294"/><rect class="f" x="496" y="190" width="44" height="150" rx="6"/><text x="500" y="262">table</text><text x="446" y="370">45 × 80</text><text x="446" y="383">dinette</text></g>
+      <g class="c" data-id="furnace"><rect class="f" x="442" y="118" width="46" height="52"/><text x="446" y="141">FURN</text><text x="446" y="154" class="dim">20k</text></g>
+      <g class="c" data-id="converter"><rect class="f" x="442" y="176" width="46" height="50"/><text x="446" y="198">CONV</text><text x="446" y="211" class="dim">35 A</text></g>
+      <g class="c" data-id="waterheater"><rect class="f" x="548" y="118" width="46" height="52"/><text x="556" y="141">W/H</text><text x="553" y="154" class="dim">6 gal</text></g>
+      <g class="c" data-id="micro"><rect class="f" x="366" y="352" width="68" height="56"/><text x="374" y="376">micro</text><text x="374" y="389">cabinet</text></g>
+      <g class="c" data-id="door"><rect class="f" x="284" y="406" width="72" height="12"/><path class="thin" d="M284 418a72 72 0 0 0 72 72" stroke-dasharray="3 4"/><text x="296" y="436">entry door</text></g>
+      <g class="c" data-id="detectors"><rect class="f" x="336" y="186" width="22" height="10"/><text x="300" y="262" class="dim">LP / CO / smoke</text><path class="thin" d="M346 196V250"/></g>
+      <!-- exterior fittings -->
+      <g class="c" data-id="inlet"><rect class="f" x="140" y="98" width="20" height="12"/><text x="120" y="92">30 A inlet ?</text></g>
+      <g class="c" data-id="freshtank"><circle class="f" cx="226" cy="104" r="6"/><text x="200" y="92" class="dim">water fill ?</text></g>
+      <g class="c" data-id="sink"><path class="o" d="M356 110v-12"/><text x="336" y="92" class="dim">drain</text></g>
+      <g class="c" data-id="fridge"><path class="o" d="M390 104h36M390 99h36"/></g>
+      <g class="c" data-id="outshower"><rect class="f" x="496" y="98" width="24" height="12"/><text x="478" y="92">shower ?</text></g>
+      <g class="c" data-id="grill"><rect class="f" x="440" y="416" width="52" height="24"/><text x="444" y="454">RVQ grill + table</text></g>
+      <g class="c" data-id="tires"><rect class="hid" x="366" y="100" width="58" height="22" rx="6"/><rect class="hid" x="366" y="400" width="58" height="22" rx="6"/><rect class="f" x="56" y="226" width="18" height="70" rx="7"/><text x="30" y="216" class="dim">spare ?</text></g>
+      <g class="c" data-id="axle"><path class="hid" d="M395 122V400"/><text x="399" y="290" class="dim" transform="rotate(90 399 290)">torsion axle</text></g>
+      <g class="c" data-id="brakes"><circle class="hid" cx="395" cy="111" r="7"/><circle class="hid" cx="395" cy="411" r="7"/></g>
+      <g class="c" data-id="jacks"><rect class="f" x="86" y="116" width="14" height="14"/><rect class="f" x="86" y="392" width="14" height="14"/><rect class="f" x="578" y="392" width="14" height="14"/><rect class="f" x="578" y="100" width="14" height="10"/></g>
+
+      <!-- routes -->
+      <g class="route dc"><path d="M768 261H500V201H488"/><path d="M465 176V170"/><path d="M465 226V246H346V216"/><path d="M442 201H436V184"/><path class="dash" d="M900 258H804"/><text x="620" y="252">battery feed to fuse panel</text><text x="812" y="240">charge line from tow vehicle</text><text x="300" y="290">fused branches: pump, furnace, fridge, fan, lights, detector, stereo</text></g>
+      <g class="route solar"><rect class="dash" x="470" y="196" width="118" height="128" style="stroke-width:2"/><path d="M588 232H690"/><circle cx="700" cy="232" r="10"/><path d="M710 232H786V244"/><text x="476" y="342">panel on front roof panel</text><text x="660" y="214">controller: find it</text><text x="716" y="224">fuse here</text></g>
+      <g class="route ac"><path d="M150 110V190H450V201"/><path d="M303 190V164"/><path d="M400 190V352"/><path d="M415 190V182"/><circle cx="190" cy="190" r="5"/><text x="160" y="206">heated mattress</text><text x="160" y="182">shore power to breaker panel, then Cool Cat, microwave, fridge element, outlets</text></g>
+      <g class="route lp"><path d="M738 304V346H410"/><path d="M572 346V170"/><path d="M480 346V228M480 176V170" /><path d="M420 346V184"/><path d="M452 346V416"/><text x="600" y="362">regulated line under the floor</text><text x="300" y="362">tees to each appliance</text></g>
+      <g class="route water"><path d="M226 110V300"/><path d="M300 300V206H336"/><path d="M356 206V152"/><path d="M356 206H530V170H548"/><path class="dash" d="M560 170V186H368V152"/><path class="dash" d="M580 118L512 110"/><path class="dot" d="M356 120V98"/><text x="232" y="290">fill</text><text x="384" y="222">cold (solid)</text><text x="444" y="182" style="paint-order:stroke;stroke:var(--panel);stroke-width:4">hot (dashed)</text></g>
+    </svg>
+    </div>
+
+    <div class="draw" id="sideWrap" hidden>
+    <svg id="side" class="open" viewBox="0 0 1000 520" data-layer="all" role="img" aria-label="Curb side elevation, tow end at right. The roof panels fold open and closed.">
+      <text x="80" y="505" class="dim">REAR</text><text x="905" y="505" class="dim" text-anchor="end">TOW END →</text><text x="339" y="505" class="dim" text-anchor="middle">curb side · height not to scale</text>
+      <path class="thin" d="M30 480H970"/>
+      <g class="c" data-id="jacks"><path class="o" d="M96 422l22 58M118 422l-22 58M88 480h38M572 422l22 58M594 422l-22 58M564 480h38"/></g>
+      <g class="c" data-id="frame"><rect class="f" x="70" y="410" width="630" height="12"/></g>
+      <g class="c" data-id="tongue"><path class="f" d="M700 412H905V420H700Z"/><rect class="f" x="902" y="404" width="26" height="14" rx="4"/><path class="o" d="M852 340V470"/><circle class="f" cx="852" cy="472" r="8"/><rect class="f" x="846" y="336" width="12" height="10"/><text x="866" y="350">tongue jack</text><text x="900" y="396">coupler</text></g>
+      <g class="c" data-id="sevenway"><path class="o" d="M905 420q16 26 36 14"/><circle class="f" cx="946" cy="432" r="6"/><text x="918" y="456">7-way</text></g>
+      <g class="c" data-id="battery"><rect class="f" x="768" y="380" width="40" height="30"/><text x="772" y="399">BATT</text></g>
+      <g class="c" data-id="lp"><rect class="f" x="712" y="346" width="48" height="64" rx="12"/><text x="722" y="382">LP</text></g>
+      <g class="c" data-id="deck"><rect class="tint" x="598" y="400" width="102" height="10"/><path class="o" d="M604 400V372H694V400M634 372V400M664 372V400"/><text x="612" y="364">deck + rail</text></g>
+      <g class="c" data-id="tires"><circle class="f" cx="395" cy="437" r="43"/><circle class="o" cx="395" cy="437" r="24"/><ellipse class="f" cx="62" cy="346" rx="14" ry="42"/><text x="20" y="296" class="dim">spare ?</text></g>
+      <g class="c" data-id="brakes"><circle class="hid" cx="395" cy="437" r="16"/></g>
+      <g class="c" data-id="axle"><circle class="f" cx="395" cy="437" r="6"/><text x="446" y="470">axle, hub, brake</text></g>
+      <g class="c" data-id="sidewalls"><g class="tri"><path class="tint" d="M84 258L339 66L594 258Z"/><rect class="f" x="150" y="196" width="90" height="48"/><rect class="f" x="420" y="190" width="110" height="54"/><text x="150" y="188">folding side wall</text></g></g>
+      <rect class="f" x="80" y="262" width="518" height="148"/>
+      <g class="c" data-id="door"><g class="tri"><rect class="f" x="286" y="150" width="68" height="112"/><rect class="o" x="296" y="162" width="48" height="60"/></g><rect class="f" x="286" y="270" width="68" height="140"/><text x="292" y="344">door</text><text x="292" y="357" class="dim">2-piece</text><rect class="f" x="290" y="424" width="60" height="8"/></g>
+      <g class="c" data-id="bed"><rect class="f" x="104" y="336" width="110" height="58" rx="5"/><text x="112" y="369" class="dim">bed storage</text></g>
+      <g class="c" data-id="grill"><rect class="f" x="446" y="318" width="50" height="26"/><path class="o" d="M500 344h40"/><text x="446" y="310">grill + table</text></g>
+      <g class="c" data-id="micro"><text x="372" y="300" class="dim">micro inside</text></g>
+      <g class="c" data-id="roofpanels">
+        <g class="rpr"><rect class="f" x="80" y="255" width="324" height="7"/><rect class="tint" x="200" y="251" width="70" height="4"/></g>
+        <g class="rpf"><rect class="f" x="274" y="248" width="324" height="7"/></g>
+        <text x="96" y="130">rear roof panel</text><text x="500" y="130">front roof panel</text>
+      </g>
+      <g class="c" data-id="vents"><g class="rpf"><rect class="f" x="318" y="240" width="34" height="8" rx="3"/></g></g>
+      <g class="c" data-id="solar"><g class="rpf"><rect x="430" y="241" width="130" height="7" style="fill:var(--solar);stroke:var(--ink);stroke-width:1.4"/></g><text x="520" y="112" style="fill:var(--solar);font-weight:500">solar panel</text></g>
+      <g class="route solar"><path class="dash" d="M600 262V330H700V395H768"/><circle cx="700" cy="330" r="9"/><text x="716" y="326">controller: find it</text></g>
+      <g class="route dc"><path d="M768 395H470V330"/><rect x="456" y="300" width="28" height="30" style="fill:none"/><text x="350" y="296">converter inside, under dinette seat</text></g>
+      <g class="route lp"><path d="M736 410V416H470V344"/><text x="560" y="436">LP line under floor</text></g>
+    </svg>
+    </div>
+    <div class="cap" id="cap">Click any part. Dashed outlines sit under the floor or inside cabinets. A question mark means the brochure does not show the exact spot.</div>
+    <div class="idx" id="idx" aria-label="All parts"></div>
+  </section>
+
+  <aside class="sheet card" id="card" aria-live="polite"></aside>
+</div>
+
+<section>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="sched">Maintenance schedule</button>
+    <button role="tab" aria-selected="false" data-t="specs">Specs by year</button>
+    <button role="tab" aria-selected="false" data-t="setup">Set-up and fold-down</button>
+    <button role="tab" aria-selected="false" data-t="src">Sources and gaps</button>
+  </div>
+  <div class="pane" id="p-sched">
+    <div class="tw"><table><thead><tr><th>When</th><th>Job</th><th>Part</th></tr></thead><tbody id="schedBody"></tbody></table></div>
+  </div>
+  <div class="pane" id="p-specs" hidden>
+    <p>Weights moved around over the production run. The sticker on the trailer (usually on the street side front corner or inside a cabinet door) overrides everything here.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Figure</th><th>2013 brochure</th><th>2015 listing</th><th>2016 listing</th><th>Dealer archive (late run)</th></tr></thead>
+      <tbody>
+        <tr><td>Dry weight</td><td class="n">1,973 lb</td><td class="n">1,943 lb</td><td class="n">2,142 lb</td><td class="n">2,267 lb</td></tr>
+        <tr><td>Dry hitch weight</td><td class="n">292 lb</td><td class="n">268 lb</td><td class="n">273 lb</td><td class="n">307 lb</td></tr>
+        <tr><td>Dry axle weight</td><td class="n">1,681 lb</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">n/a</td></tr>
+        <tr><td>Cargo capacity</td><td class="n">1,217 lb</td><td class="n">1,217 lb</td><td class="n">1,131 lb</td><td class="n">≈1,040 lb</td></tr>
+        <tr><td>GVWR</td><td class="n">≈3,190 lb</td><td class="n">3,268 lb</td><td class="n">3,273 lb</td><td class="n">3,307 lb</td></tr>
+        <tr><td>Closed length with hitch</td><td class="n">19 ft 2 in</td><td class="n">19 ft 2 in</td><td class="n">19 ft 2 in</td><td class="n">19 ft 2 in</td></tr>
+        <tr><td>Closed height</td><td class="n">60 in</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">n/a</td></tr>
+        <tr><td>Width</td><td class="n">n/a</td><td class="n">85 in</td><td class="n">84 in</td><td class="n">7 ft 6 in travel</td></tr>
+        <tr><td>Fresh water</td><td class="n">26 gal</td><td class="n">26 gal</td><td class="n">26 gal</td><td class="n">20 gal</td></tr>
+        <tr><td>Water heater</td><td class="n">6 gal DSI</td><td class="n">6 gal</td><td class="n">6 gal</td><td class="n">6 gal DSI</td></tr>
+        <tr><td>LP</td><td class="n">2 × 20 lb</td><td class="n">2 × 20 lb</td><td class="n">2 × 20 lb</td><td class="n">2 × 20 lb</td></tr>
+        <tr><td>Converter</td><td class="n">35 A</td><td class="n">35 A</td><td class="n">35 A</td><td class="n">n/a</td></tr>
+        <tr><td>Beds</td><td class="n">54×80, 45×80</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">54×80, 45×80</td></tr>
+      </tbody></table></div>
+    <p style="margin-top:10px">The 2013 GVWR and the late-run cargo figure are my arithmetic (dry weight plus cargo, GVWR minus dry), not printed values. A front roof dormer was added during 2017; earlier trailers have a plain front roof panel.</p>
+  </div>
+  <div class="pane" id="p-setup" hidden>
+    <div class="cols">
+      <div><h2>Raising it</h2><ul>
+        <li>Chock the wheels, unhitch, level side to side with blocks under the low wheel, then front to back with the tongue jack.</li>
+        <li>Run the four stabilizer jacks down until snug. They steady the box; they do not lift it.</li>
+        <li>Release the roof latches and raise the roof panels until they meet at the peak, then latch the peak.</li>
+        <li>Swing each triangular side wall up from the inside and latch it to the roof panels.</li>
+        <li>Close the upper door half onto the lower, connect power and water, open the LP cylinders, light what you need.</li>
+      </ul></div>
+      <div><h2>Folding it</h2><ul>
+        <li>Stove cover down only once the burners are cold. Faucet folded. Fan lid and roof windows closed.</li>
+        <li>Clear the bed and counters of anything taller than the box wall.</li>
+        <li>Unlatch and fold the side walls in first, then lower the roof panels in the reverse of the order they went up.</li>
+        <li>Check the bulb seals are not rolled or pinched, then latch every exterior catch.</li>
+        <li>Fridge to 12 V for the road if you use it, LP cylinders closed, jacks fully up, cord and hose stowed.</li>
+      </ul></div>
+      <div><h2>Two things specific to this trailer</h2><ul>
+        <li>The roof panels are big sails. Do not raise or lower them in a strong crosswind without a second person on the panel.</li>
+        <li>With a solar panel on the front roof panel, note which roof panel ends up on top when folded and make sure nothing rests on the solar panel or its cable.</li>
+      </ul><p style="margin-top:8px">Forest River's owner's manual has the official sequence for the latches on your year. The steps above are the general A-frame order.</p></div>
+    </div>
+  </div>
+  <div class="pane" id="p-src" hidden>
+    <div class="cols">
+      <div><h2>Documents used</h2><ul>
+        <li><a href="https://library.rvusa.com/brochure/2013_Forest%20River_Flagstaff%20Hard%20Side.pdf">Flagstaff tent camper brochure, printed November 2012</a>. T12BH floor plan, spec table, standards and options chart, construction list.</li>
+        <li><a href="https://robertssales.com/archives/old_model_pages/flagstaff_t12bh.html">Roberts Sales T12BH archive page</a>. Production years, late-run weights, appliance brands, photo sets of real units.</li>
+        <li><a href="https://www.rvguide.com/specs/forest-river/expandable-trailer/2015/flagstaff-hard-side/t12bh.html">RV Guide 2015</a> and <a href="https://www.rvguide.com/specs/forest-river/expandable-trailer/2016/flagstaff-hard-side/t12bh.html">2016</a> spec listings.</li>
+        <li><a href="https://www.forestriverinc.com/Images/ForestRiverOwnersManual-Flagstaff.pdf">Forest River Flagstaff camping trailer owner's manual (PDF)</a>. Too large for me to open here, so nothing on this page is quoted from it. Download it and keep it with the trailer.</li>
+      </ul></div>
+      <div><h2>Not confirmed for this trailer</h2><ul>
+        <li>Model year, and so the exact weights and whether it has the front dormer.</li>
+        <li>Brand and model of the water heater, furnace, converter and water pump. Read the data plates and add them to each part's notes.</li>
+        <li>Exact spots for the shore power inlet, water fill, city water inlet, outside shower, water pump, fresh tank and spare tire.</li>
+        <li>Everything about the solar install: panel wattage, controller, wire size, fusing, roof entry point.</li>
+        <li>Tire size and load range, and the wheel nut torque. Take both from the tire sidewall, the weight sticker and the owner's manual.</li>
+        <li>Wire and pipe routes. Forest River does not publish them; trace before you cut or drill.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+const SYS={all:["Everything","--ink"],dc:["12 V DC","--dc"],ac:["120 V AC","--ac"],solar:["Solar","--solar"],lp:["Propane","--lp"],water:["Water","--water"],chassis:["Running gear","--chassis"],shell:["Shell and seals","--shell"]};
+const CONF={doc:["Documented","Shown in the factory brochure or spec listings for the T12BH."],typ:["Typical, confirm","Standard practice on this series. Brand, model or exact spot needs checking on the trailer."],you:["Aftermarket","Added after the factory. Nothing here is documented, so treat this as an inspection list."]};
+
+const C={
+solar:{n:"Solar panel (aftermarket)",s:["solar","dc","shell"],c:"you",
+ where:"On the front roof panel, the one hinged at the tow end. It lies flat when the camper is folded and tilts up with the roof when open.",
+ how:"The panel makes DC whenever it sees light. A charge controller limits that to a safe charging voltage and feeds the battery on the tongue. It keeps charging while folded for travel or storage. Solar and the converter can charge the battery at the same time without conflict.",
+ care:["Find the charge controller and read its label: PWM or MPPT, amp rating, and the battery type it is set to.","Find the fuse or breaker between controller and battery. If there is none, add one at the battery end sized to the wire.","Follow the cable from the panel to the controller. The roof panel swings about 40 degrees, so the cable needs a slack loop at the hinge and must not be pinched when folded.","Check every mount foot and the cable entry for cracked sealant twice a year. Use a non-sag sealant: the panel sits on a slope when open, and self-levelling sealant runs.","Check how the mounts are fixed. The roof is a thin fiberglass and foam laminate. Screws into the skin alone pull out; mounts should be bonded or backed.","Fold the camper and look at what touches the solar panel and its wiring."],
+ watch:["Battery below about 13 V at midday in full sun with nothing running","Water stains or soft ceiling under a mount","Chafed insulation where the cable crosses the hinge","The front roof panel is heavier to lift than the rear: the lift assist is carrying the extra weight"],
+ ideas:["Battery monitor with a shunt, so you see amps in and out","An SAE or Anderson port near the tongue for a portable panel when the trailer is parked in shade","MPPT controller if the current one is PWM","If you move to lithium, check the controller and converter both have a lithium profile"],
+ facts:[["Panel watts","read the label on the back"],["Controller","unknown"],["Wire gauge","unknown"]]},
+battery:{n:"House battery",s:["dc","solar"],c:"typ",
+ where:"In a battery box on the tongue, between the LP cylinders and the coupler. A battery box and wiring kit were standard; the dealer archive lists a group 27 battery.",
+ how:"One 12 V deep-cycle battery runs the lights, water pump, furnace blower, fan, detectors, stereo, the control boards on the fridge and water heater, and the breakaway brake. It charges from three places: the converter on shore power, the tow vehicle through the 7-way plug, and the solar panel.",
+ care:["Flooded battery: check water level monthly in season, top up with distilled water","Clean and tighten terminals; a loose ground causes most odd 12 V faults","Resting voltage tells you charge: about 12.7 V full, 12.2 V half, under 12.0 V is hurting it","Disconnect it in storage unless the solar is keeping it up. The LP detector and stereo draw power all the time"],
+ watch:["Furnace fan runs but it will not light: battery voltage is too low","Battery case bulging or wet top: overcharging"],
+ ideas:["Battery disconnect switch at the box","Second battery or a lithium swap if you camp without hookups","Mark polarity clearly. Reversed leads blow the converter's reverse-polarity fuses"],
+ facts:[["Type","12 V deep cycle, group 24 or 27"],["Breakaway brake","powered from this battery"]]},
+converter:{n:"Converter and fuse panel",s:["dc","ac"],c:"doc",
+ where:"Under the rear-facing dinette seat next to the furnace, per the floor plan (CONV). The front of it shows in the seat base.",
+ how:"This is the electrical centre. 120 V from the shore cord lands on its breakers and goes out to the air conditioner, microwave and outlets. Its charger section turns 120 V into about 13.6 V DC to run the 12 V circuits and charge the battery. Every 12 V circuit leaves through a blade fuse here.",
+ care:["Keep the space around it clear; it needs airflow and its fan runs under load","Label each fuse and breaker with what it feeds the first time you trace them","Two larger fuses, usually 30 or 40 A and set apart, are reverse-polarity protection for the battery lead"],
+ watch:["Lights dim on shore power and battery sits near 12 V: charger section has failed or a breaker is off","Lights only work on shore power: battery, its fuse, or the battery lead"],
+ ideas:["Lithium-profile converter if you change battery chemistry","Add a few fused 12 V and USB outlets from a spare position"],
+ facts:[["Rating","35 A with built-in charger"],["Shore service","30 A"],["Brand","check the label; often WFCO on these"]]},
+inlet:{n:"Shore power inlet and cord",s:["ac"],c:"typ",
+ where:"Exterior wall, most likely street side toward the rear. The brochure lists a 30 A detachable cord with a storage bag but does not show the inlet.",
+ how:"A 30 A, 120 V twist-lock cord feeds the breaker panel in the converter. On a household 15 A outlet with an adapter you have half the power: the Cool Cat alone is fine, the Cool Cat plus the microwave is not.",
+ care:["Look at the cord blades and inlet pins for browning or pitting, the first sign of a hot connection","Twist the locking ring fully; a loose cord end overheats","Test the GFCI outlet monthly with its button"],
+ watch:["Warm cord end","Breaker at the pedestal tripping when the air conditioner starts"],
+ ideas:["Plug-in surge protector or EMS at the pedestal"],
+ facts:[["Service","30 A, 120 V"],["Location","confirm on the trailer"]]},
+coolcat:{n:"Cool Cat heat pump",s:["ac"],c:"doc",
+ where:"Floor-mounted in its own cabinet on the street side, between the bed and the sink. It breathes through grilles in the wall rather than sitting on the roof.",
+ how:"A Dometic Cool Cat is a small packaged heat pump. It cools in summer and reverses to heat in mild weather. It runs only on 120 V. Below roughly 40°F the heat mode stops being useful and the propane furnace takes over.",
+ care:["Wash or vacuum the return air filter every few weeks of use","Keep the exterior grille clear of leaves, covers and gear","Once a year pull the cover and clean both coils; check the condensate drain is open"],
+ watch:["Water on the floor by the cabinet: blocked condensate drain or the trailer is off level","Runs but poor cooling: dirty filter or coils first"],
+ ideas:["A soft-start module lets it run from a small generator"],
+ facts:[["Capacity","10,000 BTU heat pump"],["Power","120 V only, roughly 10 to 11 A running"]]},
+furnace:{n:"Furnace",s:["lp","dc"],c:"doc",
+ where:"Under the rear-facing dinette seat at the street side end (FURN on the plan). The louvred return grille shows in the seat base; the exhaust is on the outside wall.",
+ how:"A sealed-combustion forced-air furnace. The thermostat starts the 12 V blower; a sail switch proves airflow; the board opens the gas valve and sparks; a sensor confirms flame. Combustion air comes from outside and exhaust goes back outside, so only clean air circulates inside.",
+ care:["Keep the return grille and the area under the seat clear","Check the exterior intake and exhaust for wasp or mud dauber nests each spring","Run it for ten minutes before the first cold trip","The outside vent gets very hot. Nothing against it, and keep it uncovered when running"],
+ watch:["Fan runs, no ignition: low battery, blocked airflow tripping the sail switch, or no gas","Lights then quits after a few seconds: flame sensor or weak gas pressure","Soot at the exhaust: stop using it and have the burner cleaned"],
+ ideas:["Digital thermostat for tighter control"],
+ facts:[["Output","20,000 BTU (brochure); dealer lists a Suburban 19,000"],["Ignition","electronic, no pilot"],["Blower","12 V"]]},
+waterheater:{n:"Water heater",s:["water","lp","dc"],c:"doc",
+ where:"Front street side corner under the dinette (W/H on the plan), with an access door on the outside wall.",
+ how:"A 6 gallon tank heated by a propane burner with direct-spark ignition, switched from inside. Cold water enters at the bottom, hot leaves at the top. A bypass valve at the back lets you isolate the tank for winterizing.",
+ care:["Never light it empty. Fill, then open a hot tap until it runs without air","Drain and flush the tank each season through the drain plug","Suburban unit: the drain plug is a sacrificial anode rod. Check it yearly and replace when about three quarters gone","Atwood or Dometic unit: aluminium tank with a nylon plug and no anode. Do not fit an anode","Lift the pressure relief lever briefly once a year with the water cool"],
+ watch:["Rotten-egg smell: sanitize the system","Clicks but will not light: air in the gas line after a cylinder change, or insects in the burner tube","Dripping relief valve: the air cushion in the tank is gone. Drain and refill"],
+ ideas:["Screen over the exterior vent to keep insects out"],
+ facts:[["Tank","6 gal"],["Fuel","propane, DSI"],["Brand","read the plate behind the outside door"]]},
+fridge:{n:"Refrigerator (3-way)",s:["lp","ac","dc"],c:"doc",
+ where:"Under the stove in the galley cabinet. Its vents are on the street side wall behind it.",
+ how:"A Dometic absorption fridge. Heat drives an ammonia cycle, and it has no compressor. The heat comes from a propane flame, a 120 V element or a 12 V element. Because it relies on gravity, it needs to sit close to level to cool.",
+ care:["Run it on propane or 120 V at camp. Use 12 V only while towing; it draws around 10 A and will flatten the battery","Keep the outside vents clear and clean the burner and flue yearly","Pre-chill it the night before a trip; absorption fridges are slow","Check the door seal grips a strip of paper all the way round"],
+ watch:["Yellow residue at the back or an ammonia smell: the cooling unit has failed","Works on electric, not on gas: burner or orifice is dirty"],
+ ideas:["Small 12 V fan in the vent space improves cooling in hot weather"],
+ facts:[["Size","2.5 cu ft"],["Modes","LP, 120 V, 12 V"],["Maker","Dometic; model on the plate inside the door"]]},
+stove:{n:"Three-burner stove",s:["lp"],c:"doc",
+ where:"Fixed in the galley counter on the street side, toward the dinette, with a fold-down cover.",
+ how:"Propane burners fed from the trailer's regulated low-pressure line, lit by hand or a piezo igniter.",
+ care:["Flames should be steady blue. Yellow tips mean a dirty burner or spider webs in the tube","Open a vent or window when cooking; the stove is not vented outside","Cover down only when cold"],
+ watch:["Smell of gas with knobs off: close the cylinders and leak-test"],ideas:[],
+ facts:[["Burners","3, permanently mounted"]]},
+sink:{n:"Sink, faucet and drain",s:["water"],c:"typ",
+ where:"Galley counter on the street side next to the Cool Cat. The drain exits through the street side wall or floor below it.",
+ how:"Hot and cold lines feed a fold-down faucet. The brochure lists gray tanks only for the High Wall series, so on the T12BH the sink drains straight to a hose fitting outside. You catch it in a tote or bucket.",
+ care:["Carry a drain hose and a gray-water tote","Check the drain clamps and trap under the sink each season","Fold the faucet before lowering the roof"],
+ watch:["Wet cabinet floor under the sink: a fitting has worked loose on the road"],
+ ideas:["Small rolling gray tote with a hose adapter"],
+ facts:[["Gray tank","none listed for Hard Side"]]},
+micro:{n:"Microwave cabinet",s:["ac"],c:"doc",
+ where:"Curb side, just forward of the entry door, over the wheel well.",
+ how:"A 900 W microwave on its own 120 V outlet. It only works on shore power or a generator.",
+ care:["Check it is latched or strapped before folding and towing"],watch:[],ideas:["The cabinet is a handy place for an inverter if you ever add one"],
+ facts:[["Power","900 W, 120 V"]]},
+dinette:{n:"Dinette",s:["shell"],c:"doc",
+ where:"Across the front of the box. The table drops to make the second bed.",
+ how:"Two benches and a table. The seat bases are the mechanical room: furnace and converter under the rear-facing seat, water heater at the front street side corner.",
+ care:["Lift the cushions and seat boards once a season and look for water, mouse signs and loose wiring","Keep stored gear away from the furnace and converter"],watch:["Damp wood at the front corners: front wall or deck seam is leaking"],ideas:["Access hatches in the seat fronts save lifting cushions"],
+ facts:[["Bed size","45 × 80 in"]]},
+bed:{n:"Flip-up bed and rear storage",s:["shell","ac"],c:"doc",
+ where:"Across the rear of the box. The platform hinges up for the storage below; a half-width sliding tray is reached from an outside door.",
+ how:"Innerspring mattress on a hinged plywood deck. A thermostatically controlled heated mattress was standard on this model and plugs into 120 V.",
+ care:["Check the storage door seals and the tray slides","Look under the mattress for condensation in cold weather; prop it to dry"],watch:["Musty smell in the storage bay: door seal or rear wall seam"],ideas:["Slatted underlay under the mattress cuts condensation"],
+ facts:[["Bed size","54 × 80 in"],["Heated mattress","120 V"]]},
+freshtank:{n:"Fresh water tank and fill",s:["water"],c:"typ",
+ where:"Under the floor. The brochure shows it under-floor but not where, so the outline on the plan is a guess. Gravity fill and city water inlet are on the outside wall.",
+ how:"The gravity fill loads the tank for camping without hookups; the pump draws from it. The city water inlet skips the tank and pump and pressurizes the lines directly.",
+ care:["Sanitize each spring: a quarter cup of plain bleach per 15 gallons (about half a cup here), fill, run every tap until you smell it, leave four hours, drain and flush","Open the low-point drains and the tank drain for storage","Look at the tank straps and the tank bottom for road damage"],
+ watch:["Pump runs with a full tank and no water: pickup line or strainer","Use a pressure regulator on city water; campground pressure can split fittings"],
+ ideas:["Inline filter and a regulator kept on the hose"],
+ facts:[["Capacity","26 gal in the spec table; 20 gal in the feature list and dealer archive"],["Fill and inlet location","confirm on the trailer"]]},
+pump:{n:"Water pump",s:["water","dc"],c:"typ",
+ where:"Not shown on the plan. It will be close to the tank outlet, low down in the galley cabinet or a dinette seat base. Switch it on and follow the noise.",
+ how:"A 12 V demand pump with a strainer on its inlet. It runs when pressure drops as a tap opens and stops when pressure is back. A check valve stops city water flowing backwards into the tank.",
+ care:["Unscrew and rinse the strainer bowl each season","Switch it off when you leave the trailer; a split fitting would empty the tank inside"],
+ watch:["Cycles every few minutes with taps closed: a leak somewhere or a worn check valve","Loud rattle: pump is touching the floor or a rigid pipe"],
+ ideas:["Short flexible hoses on both ports and a rubber pad quiet it down","Small accumulator tank smooths the flow"],
+ facts:[["Type","12 V demand pump with filter"]]},
+outshower:{n:"Outside shower",s:["water"],c:"typ",
+ where:"In a hatch on an outside wall, most often near the water heater. Part of the hot water package, which was standard on the Hard Side.",
+ how:"Hot and cold taps with a hose and spray head.",
+ care:["Include it when winterizing. It is the fitting people forget, and the valve body cracks","Close both taps after use, not just the spray head, or hot and cold cross-feed"],
+ watch:["Lukewarm water everywhere in the trailer: outside shower taps left open"],ideas:[],
+ facts:[["Location","confirm on the trailer"]]},
+lp:{n:"Propane cylinders and regulator",s:["lp"],c:"doc",
+ where:"Two 20 lb cylinders under a cover on the tongue, ahead of the front deck.",
+ how:"An automatic changeover regulator draws from one cylinder and switches to the other when the first runs out. It drops cylinder pressure to the low pressure the appliances need. One line runs back under the floor and tees off to the water heater, furnace, fridge, stove and the outside grill connection.",
+ care:["Leak-test after any work or cylinder change: soapy water on every joint, cylinders open, look for growing bubbles","Regulator vent should point down and be clear","Replace the short pigtail hoses when the rubber cracks or stiffens","Cylinders need requalifying 12 years after the date stamped on the collar (10 in Canada)","Close both cylinders for travel and storage"],
+ watch:["All appliances weak at once: regulator","Frost on the regulator or a gas smell at the tongue"],
+ ideas:["Inline gauge or a weight-based level sensor"],
+ facts:[["Cylinders","2 × 20 lb"],["Regulator","automatic changeover"]]},
+grill:{n:"Outside grill and work table",s:["lp"],c:"doc",
+ where:"Hangs on a rail on the curb side wall forward of the door, with a fold-out prep table beside it.",
+ how:"The RVQ grill plugs into a low-pressure quick-connect fed from the trailer's regulator.",
+ care:["Only connect appliances made for a regulated low-pressure supply. A grill with its own regulator will barely light","Cap the quick-connect when not in use"],watch:[],ideas:["The same quick-connect can feed a low-pressure fire pit or griddle"],
+ facts:[["Supply","low-pressure quick-connect"]]},
+detectors:{n:"LP, CO and smoke detectors",s:["dc","lp"],c:"typ",
+ where:"LP detector at floor level near the galley, hard-wired to 12 V. CO and smoke detectors higher up.",
+ how:"Propane is heavier than air, so its detector sits low. It is wired straight to the battery and draws a little current all the time.",
+ care:["Press the test button on each one before every trip","Read the date on the back. LP detectors last five to seven years, so the original is almost certainly expired on a 2012 to 2018 trailer"],
+ watch:["LP detector chirping at night: often low battery voltage"],ideas:["Combined LP and CO unit when you replace it"],
+ facts:[["LP detector life","5 to 7 years"]]},
+axle:{n:"Torsion axle and hubs",s:["chassis"],c:"doc",
+ where:"Single axle under the box, just forward of the door.",
+ how:"An AL-KO rubber torsion axle. Each wheel is on a trailing arm that twists rubber cords inside the axle tube, so there are no leaf springs or shackles. The hubs have easy-lube fittings that push grease through both bearings.",
+ care:["Repack or inspect wheel bearings yearly or about every 12,000 miles","Using the grease fitting: spin the wheel by hand and pump slowly. Fast pumping pushes grease past the rear seal onto the brakes","Jack on the frame behind the axle, never on the axle tube","After any tow, feel the hubs. Warm is fine; too hot to hold means a bearing or dragging brake"],
+ watch:["One tire wearing on the inside edge: bent arm or overloaded axle","Trailer sitting low or level-armed when empty: rubber has sagged"],
+ ideas:[],
+ facts:[["Type","AL-KO independent torsion"],["Hubs","easy-lube"],["Rating","on the axle tag and weight sticker"]]},
+brakes:{n:"Electric brakes and breakaway",s:["chassis","dc"],c:"doc",
+ where:"Inside both wheel drums. The breakaway switch is on the tongue with a cable that clips to the tow vehicle.",
+ how:"The brake controller in the tow vehicle sends a variable voltage down the 7-way plug. An electromagnet in each drum grabs the drum face and levers the shoes out. If the trailer separates, the breakaway cable pulls a pin and the house battery applies the brakes fully.",
+ care:["Set the controller gain with the trailer loaded, on a quiet road","Adjust the shoes after the first 200 miles on new linings, then about every 3,000 miles, unless they are self-adjusting","Pull the breakaway pin briefly with the battery connected and try to roll the trailer. Put the pin back straight away"],
+ watch:["Brakes weak on one side: broken magnet wire where it flexes at the axle","Grease on the linings after a hub service"],ideas:[],
+ facts:[["Type","electric drum"],["Needs","brake controller in the tow vehicle"]]},
+tires:{n:"Tires, wheels and spare",s:["chassis"],c:"doc",
+ where:"13 inch radials on aluminum wheels. The spare is on a steel wheel, exterior mounted, usually at the rear.",
+ how:"Trailer tires carry their rated load only at full sidewall pressure.",
+ care:["Set pressure cold to the figure on the weight sticker before every trip","Torque the wheel nuts in a star pattern in three stages to the value in the owner's manual, and recheck at 10, 25 and 50 miles after any wheel has been off","Read the four-digit date code on the sidewall. Replace at five to six years whatever the tread looks like","Check the spare's pressure and age too"],
+ watch:["Sidewall cracks or a bulge","Uneven wear: see the axle card"],
+ ideas:["Tire pressure monitor with stem sensors"],
+ facts:[["Wheel size","13 in"],["Tire size and load range","read the sidewall"]]},
+jacks:{n:"Stabilizer jacks",s:["chassis"],c:"doc",
+ where:"One at each corner of the frame.",
+ how:"Four crank-down scissor jacks with sand pads. They stop the box rocking. They are not strong enough to lift or level it.",
+ care:["Level first with blocks and the tongue jack, then snug the stabilizers","Brush the screws clean and oil them a couple of times a season","Wind them fully up before moving, every time"],
+ watch:["Bent jack: it was used to lift, or the trailer was moved with it down"],ideas:["A socket adapter and cordless drill speeds set-up"],
+ facts:[["Count","4, crank-down"]]},
+tongue:{n:"Coupler, tongue jack and chains",s:["chassis"],c:"doc",
+ where:"Front of the A-frame.",
+ how:"A 2 inch ball coupler, a 2,000 lb tongue jack with a swivel wheel, safety chains and the breakaway switch. The frame has mounting provision for a weight-distributing hitch.",
+ care:["Grease the ball lightly and oil the coupler latch","Cross the safety chains under the coupler","Know the loaded tongue weight. Battery, propane and anything on the front deck all sit ahead of the axle. Aim for 10 to 15 percent of loaded trailer weight"],
+ watch:["Coupler latch that will not close fully: wrong ball size or a worn latch"],ideas:["Tongue weight scale for a one-time check with the trailer loaded for a trip"],
+ facts:[["Ball","2 in"],["Tongue jack","2,000 lb"],["Dry hitch weight","268 to 307 lb by year"]]},
+sevenway:{n:"7-way plug",s:["dc","chassis"],c:"doc",
+ where:"On a pigtail at the coupler.",
+ how:"Seven circuits between tow vehicle and trailer: ground, electric brake, tail and marker lights, left turn and stop, right turn and stop, a 12 V charge line to the house battery, and a reverse or auxiliary pin in the centre.",
+ care:["A little dielectric grease on the blades","Most lighting faults are the ground. Check it first","Wire colours differ between trailer makers, so identify pins with a test light, not by colour"],
+ watch:["Battery not charging on the road: many tow vehicles need a fuse or relay fitted to power the charge pin"],ideas:[],
+ facts:[["Circuits","ground, brake, tail, left, right, 12 V charge, aux"]]},
+deck:{n:"Front storage deck",s:["chassis"],c:"doc",
+ where:"Between the front wall and the propane cylinders. The BH in the model name is for bike hauler.",
+ how:"A 28 by 84 inch steel deck with expanded metal decking and a removable rail. A bike rack was an option.",
+ care:["Check the welds and the decking for rust and touch up the powder coat","Everything loaded here adds almost straight to tongue weight"],
+ watch:["Trailer sway after loading the deck is rare; a sagging tow vehicle rear is the likely result. Rebalance or add a weight-distributing hitch"],ideas:["Lockable cargo box, generator tray or a second battery box"],
+ facts:[["Size","28 × 84 in"]]},
+roofpanels:{n:"Roof panels",s:["shell"],c:"doc",
+ where:"Two panels hinged along the top of the front and rear walls. They meet at the peak when open and lie flat over the box when folded.",
+ how:"Each panel is a vacuum-bonded sandwich: fiberglass outside, foam and frame inside, metal interior skin. A lift-assist mechanism carries part of the weight. Bulb seals close the joints against the side walls and at the peak.",
+ care:["Inspect every seam, hinge line and fitting for cracked sealant every three months and reseal at once","Wipe the bulb seals with a rubber seal conditioner twice a season so they do not stick or tear","Oil the hinges and latches lightly","Wash with RV wash and wax the fiberglass yearly"],
+ watch:["Bubbles or a soft, hollow-sounding patch in the skin: delamination, which means water got into the core","Panel suddenly heavy to lift: lift assist is worn","Daylight at the peak or along a side wall with everything latched"],
+ ideas:["Reflective insulation panels cut to the roof windows for hot or cold weather"],
+ facts:[["Construction","vacuum-bonded fiberglass, metal interior skin"],["Roof warranty when new","5 years"]]},
+sidewalls:{n:"Folding side walls",s:["shell"],c:"doc",
+ where:"The two triangular walls. They hinge at the top of the box walls and fold inward flat before the roof comes down.",
+ how:"Same bonded fiberglass construction as the roof, with tinted vinyl windows and a large opening window. They latch to the roof panels to lock the A-frame rigid.",
+ care:["Check the hinge line along the box top; it is a long seam that sees every fold","Keep the latches adjusted so the seals compress evenly","Clean vinyl and acrylic windows with mild soap only. Ammonia cleaners craze them"],
+ watch:["Water tracks down the inside of the box wall below a hinge"],ideas:[],facts:[["Windows","tinted, one large opening window"]]},
+door:{n:"Two-piece entry door",s:["shell"],c:"doc",
+ where:"Curb side, behind the wheel. The lower half is in the box wall and stays usable when folded; the upper half is in the folding side wall.",
+ how:"The halves latch together to work as one door once the wall is up.",
+ care:["Oil the hinges and latch; check the half-to-half catch lines up","Look at the floor just inside the door for softness, the usual first sign of a leak","Check the fold-down entry step pivots and its bolts"],
+ watch:["Door binding after set-up: trailer is twisted. Re-level and ease the stabilizers"],ideas:[],facts:[["Type","2-piece, with screen"]]},
+vents:{n:"Roof fan and roof windows",s:["shell","dc"],c:"typ",
+ where:"In the roof panels. Brochure photos show the powered fan in the front panel; check where yours is.",
+ how:"A three-speed 12 V Fantastic fan pulls air through the trailer. Two tinted roof windows and a skylight with shades bring in light.",
+ care:["Close the fan lid and windows before folding","Clean the fan screen; check its small inline fuse if it goes dead","Inspect the sealant round each frame with the roof panels"],
+ watch:["Fine cracks radiating from the screw holes in a dome"],ideas:["Vent cover so the fan can run in rain"],
+ facts:[["Fan","12 V, three speed"]]},
+frame:{n:"Frame and floor",s:["chassis","shell"],c:"doc",
+ where:"Under everything.",
+ how:"A powder-coated tubular steel frame carries a one-piece undercoated wood floor. Wheel wells are seamless polyethylene.",
+ care:["Once a year get under it: look for rust at welds, loose wiring or gas line clips, and damaged undercoating","Press on the floor at the door, the corners and under the galley for soft spots","Touch up chips in the frame coating before they rust"],
+ watch:["Sagging LP line or wiring under the floor","Floor soft at a corner: the wall seam above is leaking"],ideas:[],
+ facts:[["Frame","powder-coated tubular steel"],["Floor warranty when new","25 years"]]}
+};
+
+const SCHED=[
+["Every trip","Tire pressure cold, wheel nuts, hub temperature at the first stop","tires"],
+["Every trip","Lights, brake controller and breakaway cable hooked up and working","brakes"],
+["Every trip","All roof and wall latches closed, stabilizers up, LP cylinders closed","roofpanels"],
+["Every trip","Test LP, CO and smoke detectors","detectors"],
+["Monthly in season","Battery voltage, water level and terminals","battery"],
+["Monthly in season","GFCI outlet test; look at the shore cord ends","inlet"],
+["Monthly in season","Cool Cat filter","coolcat"],
+["Every 3 months","Walk every roof and wall seam, hinge line and fitting; reseal cracks","roofpanels"],
+["Every 3 months","Solar mounts, cable entry and the cable at the roof hinge","solar"],
+["Twice a season","Condition bulb seals; oil hinges, latches and jack screws","sidewalls"],
+["Yearly","Wheel bearings inspected or repacked; brake shoes and magnets checked","axle"],
+["Yearly","Brake adjustment and breakaway switch test","brakes"],
+["Yearly","Sanitize the fresh water system","freshtank"],
+["Yearly","Flush the water heater; check the anode if it has one","waterheater"],
+["Yearly","Soap-test every LP joint; inspect pigtails and regulator","lp"],
+["Yearly","Clean furnace and fridge burners and their outside vents","furnace"],
+["Yearly","Frame, floor and underside inspection","frame"],
+["Before first frost","Drain tank and lines, bypass and drain the water heater, pump RV antifreeze through every tap including the outside shower","outshower"],
+["By age","Tires at 5 to 6 years from the date code","tires"],
+["By age","LP detector at 5 to 7 years; smoke and CO per their labels","detectors"],
+["By age","LP cylinders requalified at 12 years","lp"]
+];
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let cur="solar", layer="all";
+const col=k=>`var(${SYS[k][1]})`;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return ""}}
+
+// layers
+$("#layers").innerHTML=Object.keys(SYS).map(k=>`<button class="chip" data-l="${k}" style="--k:${col(k)}" aria-pressed="${k==="all"}"><i></i>${SYS[k][0]}</button>`).join("");
+$("#layers").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;setLayer(b.dataset.l)});
+function setLayer(l){layer=l;$$("#layers .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  $$("svg[data-layer]").forEach(s=>s.dataset.layer=l);
+  $$(".c").forEach(g=>g.classList.toggle("in",l==="all"||C[g.dataset.id].s.includes(l)));
+  $$("#idx button").forEach(b=>b.classList.toggle("off",!(l==="all"||C[b.dataset.id].s.includes(l))));
+  const notes={dc:"12 V DC: battery to the fuse panel in the converter, then fused branches. Routes are schematic.",ac:"120 V AC: only live on shore power or a generator. Routes are schematic.",solar:"Solar: panel to controller to battery. The controller and cable route are unknown until you trace them.",lp:"Propane: one regulated line under the floor with a tee to each appliance. Routes are schematic.",water:"Water: solid is cold, dashed is hot, dotted is the sink drain. Routes are schematic.",chassis:"Running gear: everything that carries, stops and steadies the trailer.",shell:"Shell and seals: the parts that keep water out."};
+  $("#cap").textContent=notes[l]||"Click any part. Dashed outlines sit under the floor or inside cabinets. A question mark means the brochure does not show the exact spot.";
+}
+
+// index
+$("#idx").innerHTML=Object.keys(C).map(id=>`<button data-id="${id}" style="--k:${col(C[id].s[0])}">${C[id].n}</button>`).join("");
+$("#idx").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)});
+
+// drawing hits
+$$(".c").forEach(g=>{g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",C[g.dataset.id].n);
+  g.addEventListener("click",()=>pick(g.dataset.id));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(g.dataset.id)}})});
+
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+function pick(id){cur=id;const c=C[id];
+  $$(".c").forEach(g=>g.classList.toggle("sel",g.dataset.id===id));
+  $$("#idx button").forEach(b=>b.classList.toggle("sel",b.dataset.id===id));
+  $("#card").innerHTML=`<h2>${c.n}</h2>
+   <div class="tags">${c.s.map(k=>`<span class="tag" style="--k:${col(k)}">${SYS[k][0]}</span>`).join("")}</div>
+   <div class="conf"><b>${CONF[c.c][0]}.</b> ${CONF[c.c][1]}</div>
+   <h3>Where it is</h3><p>${c.where}</p>
+   <h3>How it works</h3><p>${c.how}</p>
+   ${c.facts&&c.facts.length?`<h3>Data</h3><dl class="facts">${c.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl>`:""}
+   <h3>${c.c==="you"?"Check these first":"Looking after it"}</h3><ul>${li(c.care)}</ul>
+   ${c.watch.length?`<h3>Signs of trouble</h3><ul>${li(c.watch)}</ul>`:""}
+   ${c.ideas.length?`<h3>Upgrade ideas</h3><ul>${li(c.ideas)}</ul>`:""}
+   <h3><label for="note">Your notes for this part (model, serial, what you found)</label></h3>
+   <textarea id="note" placeholder="Saved in this browser only"></textarea>`;
+  const t=$("#note");t.value=store("t12bh-note-"+id);t.addEventListener("input",()=>store("t12bh-note-"+id,t.value));
+}
+
+// views
+function view(v){const p=v==="plan";$("#planWrap").hidden=!p;$("#sideWrap").hidden=p;$("#fold").hidden=p;
+  $("#vPlan").setAttribute("aria-pressed",p);$("#vSide").setAttribute("aria-pressed",!p)}
+$("#vPlan").onclick=()=>view("plan");$("#vSide").onclick=()=>view("side");
+$("#fold").onclick=()=>{const o=$("#side").classList.toggle("open");$("#fold").textContent=o?"Fold it down":"Raise the roof"};
+
+// schedule + tabs
+$("#schedBody").innerHTML=SCHED.map((r,i)=>`<tr><td class="when">${i&&SCHED[i-1][0]===r[0]?"":r[0]}</td><td>${r[1]}</td><td><button class="lk" data-id="${r[2]}">${C[r[2]].n}</button></td></tr>`).join("");
+$("#schedBody").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){pick(b.dataset.id);$("#card").scrollIntoView({behavior:"smooth",block:"nearest"})}});
+$$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".pane").forEach(p=>p.hidden=p.id!=="p-"+b.dataset.t)});
+
+setLayer("all");pick(cur);
+</script>
+</body>
+</html>
