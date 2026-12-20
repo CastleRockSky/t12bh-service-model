@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flagstaff T12BH service model</title>
-<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, a winterizing procedure, a parts and price list, a staged upgrade plan, a ham radio and portable power plan, specifications by model year and sources. Technical drawing style.">
+<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, a winterizing procedure, a parts and price list, a staged upgrade plan, a ham radio and portable power plan, tow truck payload planning, specifications by model year and sources. Technical drawing style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -250,6 +250,7 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
     <button role="tab" aria-selected="false" data-t="up">Upgrades</button>
     <button role="tab" aria-selected="false" data-t="parts">Parts and prices</button>
     <button role="tab" aria-selected="false" data-t="radio">Radio and power</button>
+    <button role="tab" aria-selected="false" data-t="truck">Truck</button>
     <button role="tab" aria-selected="false" data-t="specs">Specs by year</button>
     <button role="tab" aria-selected="false" data-t="setup">Set-up and fold-down</button>
     <button role="tab" aria-selected="false" data-t="src">Sources and gaps</button>
@@ -485,6 +486,70 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
         <li>The generator and Anker can ride in the tow vehicle, which takes them off the trailer's cargo and hitch weight. They then count against the truck's payload, along with the trailer's tongue weight and everyone aboard.</li>
         <li>Anything on the front deck goes almost straight onto the hitch.</li>
         <li>Weigh the tongue once with the trailer loaded for a radio trip.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="pane" id="p-truck" hidden>
+    <p>Planning notes for a 2026 Toyota Tacoma with a 6 ft bed, a topper and a bed drawer system, used both to tow the camper and on its own as an emergency communications vehicle. Payload is the figure that decides between trims. The yellow door-jamb sticker on the actual truck overrides every number here.</p>
+    <div class="tw"><table><thead><tr><th>Load on the truck</th><th>Towing the camper</th><th>Truck only</th><th>Basis</th></tr></thead><tbody>
+      <tr><td>Bed drawer system, 6 ft</td><td class="n">205 lb</td><td class="n">205 lb</td><td>Decked listing for the 2024 on Tacoma</td></tr>
+      <tr><td>Topper</td><td class="n">200 lb</td><td class="n">200 lb</td><td>One maker's figure for a mid-size long bed; varies by model</td></tr>
+      <tr><td>Trailer tongue weight, loaded</td><td class="n">375 lb</td><td class="n">—</td><td>Estimate: 273 lb dry plus battery, propane and deck load. Weigh it</td></tr>
+      <tr><td>Two people</td><td class="n">350 lb</td><td class="n">350 lb</td><td>Estimate</td></tr>
+      <tr><td>C2000, generator, panels, fuel</td><td class="n">140 lb</td><td class="n">140 lb</td><td>42 + 43 lb plus panels and propane</td></tr>
+      <tr><td>Radio kit, Starlink, antennas, mast</td><td class="n">60 lb</td><td class="n">60 lb</td><td>Estimate</td></tr>
+      <tr><td>Camping or response gear, water, tools</td><td class="n">125 lb</td><td class="n">200 lb</td><td>Estimate</td></tr>
+      <tr><td><b>Total</b></td><td class="n"><b>≈ 1,455 lb</b></td><td class="n"><b>≈ 1,155 lb</b></td><td></td></tr>
+    </tbody></table></div>
+    <div class="tw" style="margin-top:12px"><table><thead><tr><th>Truck</th><th>Published payload</th><th>Margin when towing</th><th>Margin truck only</th></tr></thead><tbody>
+      <tr><td><b>SR5 4WD, 6 ft bed</b></td><td class="n">1,405 lb (one dealer table says 1,605)</td><td class="n">−50 lb, or +150</td><td class="n">+250 lb, or +450</td></tr>
+      <tr><td><b>TRD Off-Road 4WD, 6 ft bed</b></td><td class="n">1,655 lb</td><td class="n">+200 lb</td><td class="n">+500 lb</td></tr>
+    </tbody></table></div>
+    <div class="cols" style="margin-top:16px">
+      <div><h2>Which truck</h2><ul>
+        <li>The TRD Off-Road is the better fit. With topper, drawers, the trailer on the hitch and the power kit aboard, it keeps about 200 lb in hand. The SR5 at 1,405 lb is over before any extras.</li>
+        <li>The SR5 figure is disputed between sources. If the sticker on a specific SR5 reads about 1,600 lb, it works with a light topper.</li>
+        <li>Towing is not the constraint. Both are rated around 6,400 lb and the camper's maximum weight is 3,273 lb.</li>
+        <li>The TRD Off-Road's locking rear differential and suspension suit reaching a deployment site on bad roads.</li>
+        <li>Confirm on the chosen truck: an integrated trailer brake controller, the 7-pin connector, and that its 12 V charge pin is live.</li>
+      </ul></div>
+      <div><h2>The hybrid question</h2><ul>
+        <li>The i-FORCE MAX hybrid is offered on the TRD Off-Road but not the SR5. It includes a 2,400 W outlet in the bed.</li>
+        <li>That outlet could refill the C2000 at full rate from the truck's own fuel tank, which would make the truck the generator.</li>
+        <li>Gas models offer a 400 W outlet instead. That charges the C2000 in five to six hours, a useful trickle while driving.</li>
+        <li>Check before deciding: the hybrid's payload with a 6 ft bed, which will be lower because of the battery; whether the hybrid comes with the 6 ft bed at all; and the conditions under which the outlet delivers full power.</li>
+        <li>If the hybrid's payload still clears the towing total above, it removes the need to buy and carry the Champion.</li>
+      </ul></div>
+      <div><h2>Topper and drawers</h2><ul>
+        <li>An aluminium topper gives antennas a ground plane and takes rack loads. Fiberglass is quieter and usually cheaper but gives neither.</li>
+        <li>Order roof tracks or a rack on the topper for a fixed solar panel, an awning and antenna mounts.</li>
+        <li>Side-opening windows let you reach the C2000 and cables without crawling in.</li>
+        <li>One drawer for the radio kit: radio, tuner, coax, wire antennas, analyzer, spare connectors. The other for power: cables, adapters, EMS, bonding plug, ferrites, tools.</li>
+        <li>Strap the C2000 at the cab end on top of the drawer deck, with air space around it.</li>
+        <li>Keep weight low and forward of the rear axle where you can.</li>
+      </ul></div>
+      <div><h2>Power in the truck</h2><ul>
+        <li>The C2000 is the truck's house battery. Nothing else needs installing to run the station.</li>
+        <li>A 100 to 200 W panel fixed on the topper rack, wired to the C2000, keeps it topped up while parked or driving. The portable array adds to it at a site.</li>
+        <li>Stay under the C2000's 60 V solar input limit when the fixed and portable panels are combined.</li>
+        <li>A topper gets hot in summer. LiFePO4 should not be charged below freezing or left in extreme heat, so vent the topper and bring the unit into the cab when needed.</li>
+        <li>The generator rides in the bed and runs on the ground, well away from the truck. Never run it in the bed or under the topper.</li>
+        <li>Carry propane upright and secured in the bed, never in the cab.</li>
+        <li>Fit an Anderson SB50 in the bed that matches the one at the trailer tongue, so the same leads work in both places.</li>
+      </ul></div>
+      <div><h2>Truck-only emergency communications</h2><ul>
+        <li>Without the trailer the hitch is free: a hitch-receiver mast mount holds a push-up mast for HF wire antennas and the Starlink Mini.</li>
+        <li>A permanent VHF/UHF antenna on the cab roof or a fender bracket covers local nets while driving.</li>
+        <li>Operate from the tailgate under an awning, or from the cab with coax through a door-seal jumper in bad weather.</li>
+        <li>Energy: the daily budget of about 1,000 Wh still applies, less the furnace. The C2000 covers nearly two days alone, and solar or the generator extends that indefinitely.</li>
+        <li>Starlink gives internet for digital modes, mapping and messaging when cell service is down.</li>
+        <li>Keep the kit packed in the drawers between events so deployment is a matter of fuel, water and food.</li>
+      </ul></div>
+      <div><h2>Truck and trailer together</h2><ul>
+        <li>The trailer becomes the shelter and the truck the power and radio store. Run the shore cord from the C2000 to the trailer.</li>
+        <li>The 7-pin charge line tops up the trailer's house battery while towing.</li>
+        <li>Folded, the camper is 60 in high, lower than the truck with its topper, so it tows in the truck's wake.</li>
+        <li>Weigh the rig once, loaded for a trip: truck axles, then tongue. That replaces every estimate in the table above.</li>
       </ul></div>
     </div>
   </div>
