@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flagstaff T12BH service model</title>
-<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, a winterizing procedure, a staged upgrade plan, a ham radio and portable power plan, specifications by model year and sources. Technical drawing style.">
+<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, a winterizing procedure, a parts and price list, a staged upgrade plan, a ham radio and portable power plan, specifications by model year and sources. Technical drawing style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -248,6 +248,7 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
     <button role="tab" aria-selected="true" data-t="sched">Maintenance schedule</button>
     <button role="tab" aria-selected="false" data-t="winter">Winterizing</button>
     <button role="tab" aria-selected="false" data-t="up">Upgrades</button>
+    <button role="tab" aria-selected="false" data-t="parts">Parts and prices</button>
     <button role="tab" aria-selected="false" data-t="radio">Radio and power</button>
     <button role="tab" aria-selected="false" data-t="specs">Specs by year</button>
     <button role="tab" aria-selected="false" data-t="setup">Set-up and fold-down</button>
@@ -329,6 +330,31 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
       <li><b>12 V compressor fridge swap.</b> A real gain off hookups, but the cut-out and venting differ. Worth it only after the battery and solar are sorted.</li>
       <li><b>Anything heavy ahead of the axle.</b> Cargo capacity is only about 1,000 to 1,200 lb, and the deck, battery and propane all sit on the tongue.</li>
     </ul>
+  </div>
+  <div class="pane" id="p-parts" hidden>
+    <p>Forest River does not publish a parts catalogue or price list for owners. Parts are quoted by phone against the VIN, through Forest River's Flagstaff parts desk or a dealer. The listed prices below are from the Roberts Sales parts page in December 2026, before tax and shipping; most have no part number shown.</p>
+    <div class="tw"><table><thead><tr><th>Status</th><th>Part</th><th>Part number</th><th>Price</th><th>Source and notes</th><th>Fits</th></tr></thead><tbody id="partsBody"></tbody></table></div>
+    <div class="cols" style="margin-top:16px">
+      <div><h2>Who to call</h2><ul>
+        <li><b>Forest River, Flagstaff and Rockwood parts:</b> 574-642-2640. Have the VIN ready.</li>
+        <li><b>Roberts Sales, Denver:</b> 303-922-6221. Phone orders only; they ship. Owners report buying roof bungees and A-frame parts here.</li>
+        <li>Any Forest River dealer's parts counter can look up and order by VIN.</li>
+      </ul></div>
+      <div><h2>Ask for on the first call</h2><ul>
+        <li>Part numbers and prices for the roof bungee cord, clamp base and plates, both sides.</li>
+        <li>The rear roof window: part number, price, and whether it is still available.</li>
+        <li>Shades for all three roof windows.</li>
+        <li>Whether this trailer was built with roof lift struts, and the strut part number.</li>
+        <li>The bulb seal profiles for the roof peak and side walls, sold by the foot.</li>
+        <li>The build sheet for the VIN, which lists the appliance brands and models fitted.</li>
+      </ul></div>
+      <div><h2>Not from Forest River</h2><ul>
+        <li>Mattress, 54 × 80 in: any mattress maker; measure folded clearance first.</li>
+        <li>Flat polycarbonate for the rear window: a local plastics supplier will cut it to size.</li>
+        <li>Appliance parts: order by the model on each data plate from Dometic, Suburban or the converter maker.</li>
+        <li>Axle, hub and brake parts: order from the tag on the axle tube.</li>
+      </ul></div>
+    </div>
   </div>
   <div class="pane" id="p-radio" hidden>
     <p>Plan for using the camper as a POTA and field radio base, with a generator, a large Anker power station and a portable solar array that also travel in the truck without the trailer. Figures are typical values; check them against the manuals for the gear you buy.</p>
@@ -434,6 +460,7 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
       <div><h2>Documents used</h2><ul>
         <li><a href="https://library.rvusa.com/brochure/2013_Forest%20River_Flagstaff%20Hard%20Side.pdf">Flagstaff tent camper brochure, printed November 2012</a>. T12BH floor plan, spec table, standards and options chart, construction list.</li>
         <li><a href="https://robertssales.com/archives/old_model_pages/flagstaff_t12bh.html">Roberts Sales T12BH archive page</a>. Production years, late-run weights, appliance brands, photo sets of real units.</li>
+        <li><a href="https://www.robertssales.com/parts.html">Roberts Sales parts page</a>. Dealer prices for common Flagstaff parts.</li>
         <li><a href="https://www.rvguide.com/specs/forest-river/expandable-trailer/2015/flagstaff-hard-side/t12bh.html">RV Guide 2015</a> and <a href="https://www.rvguide.com/specs/forest-river/expandable-trailer/2016/flagstaff-hard-side/t12bh.html">2016</a> spec listings.</li>
         <li><a href="https://www.forestriverinc.com/Images/ForestRiverOwnersManual-Flagstaff.pdf">Forest River Flagstaff camping trailer owner's manual (PDF)</a>. Too large for me to open here, so nothing on this page is quoted from it. Download it and keep it with the trailer.</li>
       </ul></div>
@@ -762,6 +789,9 @@ const UP=[
 ];
 $("#upBody").innerHTML=UP.map((r,i)=>`<tr><td class="when">${i&&UP[i-1][0]===r[0]?"":r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="n">${r[3]}</td><td><button class="lk" data-id="${r[4]}">${C[r[4]].n}</button></td></tr>`).join("");
 $("#upBody").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){pick(b.dataset.id);$("#card").scrollIntoView({behavior:"smooth",block:"nearest"})}});
+const PARTS=[["Needs a quote", "Roof bungee cord, clamp base and plates (both sides)", "not published", "quote", "Forest River or Roberts Sales", "roofpanels"], ["Needs a quote", "Rear roof window (bubble)", "not published", "quote", "Forest River, by VIN. Measure the opening first", "vents"], ["Needs a quote", "Roof window shades", "not published", "quote", "Forest River, by VIN", "vents"], ["Needs a quote", "Roof and side wall bulb seals", "not published", "quote", "Forest River, by VIN", "sidewalls"], ["Listed price", "T-series lift strut", "none shown", "$248", "Roberts Sales. Confirm it fits a T12BH of this year", "roofpanels"], ["Listed price", "Roof latch, locking, black", "none shown", "$14", "Roberts Sales", "roofpanels"], ["Listed price", "Roof latch hook, upper", "none shown", "$4", "Roberts Sales", "roofpanels"], ["Listed price", "Sealant, Pro-Flex, per tube", "none shown", "$14", "Roberts Sales", "roofpanels"], ["Listed price", "Heated mattress control, 110 V", "none shown", "$78", "Roberts Sales", "bed"], ["Listed price", "Water pump, Shurflo Revolution 3.0 GPM", "Shurflo 4008-101-E65", "$75", "Roberts Sales", "pump"], ["Listed price", "Water filter cartridge, 5 in", "none shown", "$25", "Roberts Sales", "freshtank"], ["Listed price", "Anode rod, Suburban water heater", "Suburban 233516", "$27", "Roberts Sales. Only if the heater is a Suburban", "waterheater"], ["Listed price", "Fresh tank drain valve, 1/2 in", "none shown", "$6", "Roberts Sales", "freshtank"], ["Listed price", "Gray water drain elbow, hose fitting", "none shown", "$7", "Roberts Sales", "sink"], ["Listed price", "Outside shower handset / 60 in hose", "none shown", "$12 / $10", "Roberts Sales", "outshower"], ["Listed price", "Dual LP regulator, automatic changeover", "none shown", "$55", "Roberts Sales", "lp"], ["Listed price", "Regulator pigtail, 12 in, each", "none shown", "$17", "Roberts Sales", "lp"], ["Listed price", "Stabilizer jack, 24 in, 3/4 in hex (2011 on)", "none shown", "$55", "Roberts Sales", "jacks"], ["Listed price", "Stabilizer jack drill fitting, 3/4 in hex", "Camco 57363", "$11", "Roberts Sales", "jacks"], ["Listed price", "Battery box, lid and strap, group 27", "none shown", "$15", "Roberts Sales", "battery"], ["Listed price", "Battery cut-off switch", "none shown", "$6–9", "Roberts Sales", "battery"], ["Listed price", "Shore power inlet, black", "none shown", "$34", "Roberts Sales", "inlet"], ["Listed price", "Fridge vent cover, 8 3/4 × 18 3/4 in", "none shown", "$45–50", "Roberts Sales. Measure yours", "fridge"], ["Listed price", "Entry door lock, Illinois", "none shown", "$39", "Roberts Sales", "door"], ["Listed price", "Furnace thermostat, Suburban", "none shown", "$28", "Roberts Sales", "furnace"], ["Listed price", "Spare tire cover, 13 in", "none shown", "$18", "Roberts Sales", "tires"]];
+$("#partsBody").innerHTML=PARTS.map((r,i)=>`<tr><td class="when">${i&&PARTS[i-1][0]===r[0]?"":r[0]}</td><td><b>${r[1]}</b></td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td>${r[4]}</td><td><button class="lk" data-id="${r[5]}">${C[r[5]].n}</button></td></tr>`).join("");
+$("#partsBody").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){pick(b.dataset.id);$("#card").scrollIntoView({behavior:"smooth",block:"nearest"})}});
 $("#schedBody").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){pick(b.dataset.id);$("#card").scrollIntoView({behavior:"smooth",block:"nearest"})}});
 $$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".pane").forEach(p=>p.hidden=p.id!=="p-"+b.dataset.t)});
 
