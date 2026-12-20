@@ -423,6 +423,7 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
         <li>Fridge to 12 V for the road if you use it, LP cylinders closed, jacks fully up, cord and hose stowed.</li>
       </ul></div>
       <div><h2>Two things specific to this trailer</h2><ul>
+        <li>Until the roof bungees are replaced, raise and lower the roof with two people. A broken cord can let one half drop.</li>
         <li>The roof panels are big sails. Do not raise or lower them in a strong crosswind without a second person on the panel.</li>
         <li>With a solar panel on the front roof panel, note which roof panel ends up on top when folded and make sure nothing rests on the solar panel or its cable.</li>
       </ul><p style="margin-top:8px">Forest River's owner's manual has the official sequence for the latches on your year. The steps above are the general A-frame order.</p></div>
@@ -621,11 +622,11 @@ deck:{n:"Front storage deck",s:["chassis"],c:"doc",
  facts:[["Size","28 × 84 in"]]},
 roofpanels:{n:"Roof panels",s:["shell"],c:"doc",
  where:"Two panels hinged along the top of the front and rear walls. They meet at the peak when open and lie flat over the box when folded.",
- how:"Each panel is a vacuum-bonded sandwich: fiberglass outside, foam and frame inside, metal interior skin. A lift-assist mechanism carries part of the weight. Bulb seals close the joints against the side walls and at the peak.",
- care:["Inspect every seam, hinge line and fitting for cracked sealant every three months and reseal at once","Wipe the bulb seals with a rubber seal conditioner twice a season so they do not stick or tear","Oil the hinges and latches lightly","Wash with RV wash and wax the fiberglass yearly"],
- watch:["Bubbles or a soft, hollow-sounding patch in the skin: delamination, which means water got into the core","Panel suddenly heavy to lift: lift assist is worn","Daylight at the peak or along a side wall with everything latched"],
- ideas:["Reflective insulation panels cut to the roof windows for hot or cold weather"],
- facts:[["Construction","vacuum-bonded fiberglass, metal interior skin"],["Roof warranty when new","5 years"]]},
+ how:"Each panel is a vacuum-bonded sandwich: fiberglass outside, foam and frame inside, metal interior skin. Bungee cords link the peak ends of the two panels, one doubled cord on each side, so the halves rise and fall together. On each side the cord ends are clamped under a riveted plate on one panel and the loop sits under a plate on the other. Bulb seals close the joints against the side walls and at the peak.",
+ care:["Inspect every seam, hinge line and fitting for cracked sealant every three months and reseal at once","Wipe the bulb seals with a rubber seal conditioner twice a season so they do not stick or tear","Oil the hinges and latches lightly","Look at both roof bungees each season: frayed jacket, a cord that stays slack, or a loose or cracked end plate means replace it. Do both sides together","Wash with RV wash and wax the fiberglass yearly"],
+ watch:["Bubbles or a soft, hollow-sounding patch in the skin: delamination, which means water got into the core","Roof heavy or awkward to raise, one half lagging or dropping: a roof bungee is broken or stretched, or an end plate has pulled its rivets","Still heavy with good bungees: check for gas struts and whether they hold, and remember the solar panel adds weight to the front half","Daylight at the peak or along a side wall with everything latched"],
+ ideas:["Reflective insulation panels cut to the roof windows for hot or cold weather","Replacing the bungees: prop the roof most of the way open with a second person and a timber prop, work from a ladder, drill out the plate rivets without going through the roof skin, fit the new cord, refasten with rivets or short #10 screws, and seal the fasteners","Parts: Forest River parts with the VIN, or a dealer that stocks the clamp base, plates and cord"],
+ facts:[["Roof bungees","2, one per side, doubled cord between the panel peaks"],["Cord size","measure the old one; owners report 5/16 in original"],["Construction","vacuum-bonded fiberglass, metal interior skin"],["Roof warranty when new","5 years"]]},
 sidewalls:{n:"Folding side walls",s:["shell"],c:"doc",
  where:"The two triangular walls. They hinge at the top of the box walls and fold inward flat before the roof comes down.",
  how:"Same bonded fiberglass construction as the roof, with tinted vinyl windows and a large opening window. They latch to the roof panels to lock the A-frame rigid.",
@@ -661,6 +662,7 @@ const SCHED=[
 ["Every 3 months","Walk every roof and wall seam, hinge line and fitting; reseal cracks","roofpanels"],
 ["Every 3 months","Solar mounts, cable entry and the cable at the roof hinge","solar"],
 ["Twice a season","Condition bulb seals; oil hinges, latches and jack screws","sidewalls"],
+["Twice a season","Inspect the roof bungees and their end plates","roofpanels"],
 ["Yearly","Wheel bearings inspected or repacked; brake shoes and magnets checked","axle"],
 ["Yearly","Brake adjustment and breakaway switch test","brakes"],
 ["Yearly","Sanitize the fresh water system","freshtank"],
@@ -727,6 +729,7 @@ $("#fold").onclick=()=>{const o=$("#side").classList.toggle("open");$("#fold").t
 $("#schedBody").innerHTML=SCHED.map((r,i)=>`<tr><td class="when">${i&&SCHED[i-1][0]===r[0]?"":r[0]}</td><td>${r[1]}</td><td><button class="lk" data-id="${r[2]}">${C[r[2]].n}</button></td></tr>`).join("");
 const UP=[
 ["Season 1: baseline and safety","Reseal and inspect the shell","Water is what kills these trailers. Redo cracked sealant at every seam, hinge line and solar mount; condition the bulb seals.","$50","roofpanels"],
+["Season 1: baseline and safety","Replace both roof bungees","The roof is hard to lift and one cord may be broken. They keep the two roof halves together; a failed one lets a half lag or drop.","$30–80","roofpanels"],
 ["Season 1: baseline and safety","Replace the LP, CO and smoke detectors","The original propane detector is almost certainly past its 5 to 7 year life.","$70","detectors"],
 ["Season 1: baseline and safety","Audit the solar install","Fuse at the battery, slack loop at the roof hinge, mounts bonded or backed.","$20–40","solar"],
 ["Season 1: baseline and safety","Battery monitor with a shunt","Shows what the solar delivers and what each appliance draws, so later choices rest on numbers.","$50–130","battery"],
