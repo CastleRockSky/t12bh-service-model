@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flagstaff T12BH service model</title>
-<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, a staged upgrade plan, a ham radio and portable power plan, specifications by model year and sources. Technical drawing style.">
+<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, a winterizing procedure, a staged upgrade plan, a ham radio and portable power plan, specifications by model year and sources. Technical drawing style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -246,6 +246,7 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
 <section>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-t="sched">Maintenance schedule</button>
+    <button role="tab" aria-selected="false" data-t="winter">Winterizing</button>
     <button role="tab" aria-selected="false" data-t="up">Upgrades</button>
     <button role="tab" aria-selected="false" data-t="radio">Radio and power</button>
     <button role="tab" aria-selected="false" data-t="specs">Specs by year</button>
@@ -254,6 +255,70 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
   </div>
   <div class="pane" id="p-sched">
     <div class="tw"><table><thead><tr><th>When</th><th>Job</th><th>Part</th></tr></thead><tbody id="schedBody"></tbody></table></div>
+  </div>
+  <div class="pane" id="p-winter" hidden>
+    <p>Draining alone leaves water in the places that crack: the pump head, the faucet and outside shower valve bodies, the water heater's fittings and the sink trap. Either blow the lines out with air or fill them with RV antifreeze. Antifreeze is the surer of the two, costs about $15 and takes half an hour.</p>
+    <div class="tw"><table><thead><tr><th>Method</th><th>What it protects</th><th>What it misses</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td><b>Drain only</b></td><td>Tank, water heater, most of the pipe runs</td><td>Pump, valve bodies, low spots in the lines, sink trap</td><td>Works until the winter it doesn't</td></tr>
+      <tr><td><b>Drain and blow out</b></td><td>Lines and valve bodies, with no antifreeze taste in spring</td><td>Pump head and sink trap still need a cup of antifreeze each. Needs a compressor and a regulator</td><td>Good in a dry climate if done carefully</td></tr>
+      <tr><td><b>Drain and antifreeze</b></td><td>Everything, and you can see pink at each tap to prove it</td><td>Nothing, if the water heater is bypassed and drained</td><td>Recommended</td></tr>
+    </tbody></table></div>
+    <div class="cols" style="margin-top:16px">
+      <div><h2>What you need</h2><ul>
+        <li>2 to 3 gallons of RV antifreeze. Propylene glycol, pink, rated to −50°F. Never automotive antifreeze.</li>
+        <li>A pump siphon kit (about $15) so the pump draws straight from the jug. Check first: the pump may already have one.</li>
+        <li>A water heater bypass. Look behind the water heater under the dinette seat for one to three valves on the pipes. If there are none, fit a bypass kit (about $20).</li>
+        <li>Socket for the water heater plug: 1-1/16 in for a Suburban anode, 7/8 in for an Atwood nylon plug.</li>
+        <li>Thread tape, a bucket and a rag.</li>
+      </ul></div>
+      <div><h2>Steps, in order</h2><ol style="margin:0;padding-left:20px">
+        <li>Water heater off and cold. Pump off. City water disconnected.</li>
+        <li>Open the fresh tank drain and the low-point drains. Open every tap, including the outside shower.</li>
+        <li>Lift the water heater's relief valve lever, then remove its drain plug or anode. Let it empty. Stand to one side.</li>
+        <li>Take out the water filter cartridge if the trailer has one. Refit the empty housing.</li>
+        <li>Set the water heater bypass so water skips the tank.</li>
+        <li>Close the low-point drains and all the taps.</li>
+        <li>Put the siphon hose in a jug of antifreeze and switch the pump on.</li>
+        <li>Open the galley cold tap until it runs solid pink, then the hot. Close both.</li>
+        <li>Do the same at the outside shower, cold then hot. Drain the hose and spray head.</li>
+        <li>Pump off. Open a tap to release pressure.</li>
+        <li>At the city water inlet, pull the screen and press the small check valve with a blunt tool until pink dribbles out.</li>
+        <li>Pour a cup of antifreeze down the sink drain for the trap.</li>
+        <li>Empty and rinse the portable toilet.</li>
+        <li>Refit the water heater plug loosely or cover the hole with screen to keep insects out.</li>
+        <li>Leave the taps open a crack. Tape a note on the water heater switch: empty, bypassed.</li>
+      </ol></div>
+      <div><h2>Where the internet disagrees</h2><ul>
+        <li><b>Antifreeze in the water heater?</b> No. Bypass and drain it. Filling it wastes six gallons and takes a long time to flush out.</li>
+        <li><b>Antifreeze in the fresh tank?</b> Only if there is no siphon kit. It works, but takes more antifreeze because the pump can't pick up the last inch, and the taste lingers in spring.</li>
+        <li><b>Air or antifreeze?</b> Both are valid. Air leaves no taste but can leave water in the pump and low spots. Doing both is belt and braces, not a requirement.</li>
+        <li><b>How much air pressure?</b> 30 to 40 psi through a regulator and a blow-out plug on the city inlet. Unregulated shop air can split fittings.</li>
+        <li><b>Leave drains open or closed?</b> Either. Open lets remaining drips out; closed keeps insects out. Pick closed if you used antifreeze.</li>
+        <li><b>Ethanol or propylene glycol antifreeze?</b> Propylene glycol. The cheaper ethanol blends are harder on seals and taste worse.</li>
+      </ul></div>
+      <div><h2>Spring</h2><ul>
+        <li>Fill the tank and run every tap until the water is clear and stops foaming.</li>
+        <li>Refit the water heater plug with thread tape, or a new anode if the old one is mostly gone.</li>
+        <li>Return the bypass valves to normal. Run a hot tap until it flows without air before lighting the heater.</li>
+        <li>Fit a new filter cartridge.</li>
+        <li>Sanitize with bleach, then flush.</li>
+        <li>Pressurize and check under the sink, at the pump and behind the water heater for drips.</li>
+      </ul></div>
+      <div><h2>The rest of the trailer</h2><ul>
+        <li>Battery: fully charged, and disconnected unless the solar is maintaining it. A charged lead-acid battery survives hard frost; a flat one freezes. Lithium must not be charged below freezing unless it has a low-temperature cutoff.</li>
+        <li>Take the Anker indoors, stored at roughly half charge.</li>
+        <li>LP cylinders closed. Fridge emptied, wiped and propped open.</li>
+        <li>Food and scented items out. Check under the dinette and bed for mouse entry points.</li>
+        <li>Tires at full pressure, covered if it sits in sun.</li>
+        <li>If you cover the trailer, use a breathable cover. A plain tarp traps moisture against the seams.</li>
+        <li>Look at the cracked rear roof window's seal before the snow arrives.</li>
+      </ul></div>
+      <div><h2>Since it has only ever been drained</h2><ul>
+        <li>That may have been fine. A trailer stored nose-up or nose-down with taps open drains well.</li>
+        <li>At first fill next season, watch the pump, the faucet base, the outside shower box and the fittings behind the water heater. Those are where a slow freeze crack shows.</li>
+        <li>A pump that keeps cycling with every tap closed is the usual sign of a small leak.</li>
+      </ul></div>
+    </div>
   </div>
   <div class="pane" id="p-up" hidden>
     <p>A two-season plan: make the existing systems trustworthy first, then extend time off hookups, then add comfort. Costs are rough parts ballparks, not quotes.</p>
@@ -470,7 +535,7 @@ dinette:{n:"Dinette",s:["shell"],c:"doc",
 bed:{n:"Flip-up bed and rear storage",s:["shell","ac"],c:"doc",
  where:"Across the rear of the box. The platform hinges up for the storage below; a half-width sliding tray is reached from an outside door.",
  how:"Innerspring mattress on a hinged plywood deck. A thermostatically controlled heated mattress was standard on this model and plugs into 120 V.",
- care:["Check the storage door seals and the tray slides","Look under the mattress for condensation in cold weather; prop it to dry"],watch:["Musty smell in the storage bay: door seal or rear wall seam"],ideas:["Slatted underlay under the mattress cuts condensation"],
+ care:["Check the storage door seals and the tray slides","Look under the mattress for condensation in cold weather; prop it to dry"],watch:["Musty smell in the storage bay: door seal or rear wall seam"],ideas:["Slatted underlay under the mattress cuts condensation","Replacement mattress: 54 × 80 in is a full XL. The roof folds over the bed, so check clearance before going thicker than 5 in","A heated mattress pad replaces the original heated top"],
  facts:[["Bed size","54 × 80 in"],["Heated mattress","120 V"]]},
 freshtank:{n:"Fresh water tank and fill",s:["water"],c:"typ",
  where:"Under the floor. The brochure shows it under-floor but not where, so the outline on the plan is a guess. Gravity fill and city water inlet are on the outside wall.",
@@ -574,9 +639,9 @@ door:{n:"Two-piece entry door",s:["shell"],c:"doc",
 vents:{n:"Roof fan and roof windows",s:["shell","dc"],c:"typ",
  where:"In the roof panels. Brochure photos show the powered fan in the front panel; check where yours is.",
  how:"A three-speed 12 V Fantastic fan pulls air through the trailer. Two tinted roof windows and a skylight with shades bring in light.",
- care:["Close the fan lid and windows before folding","Clean the fan screen; check its small inline fuse if it goes dead","Inspect the sealant round each frame with the roof panels"],
- watch:["Fine cracks radiating from the screw holes in a dome"],ideas:["Vent cover so the fan can run in rain"],
- facts:[["Fan","12 V, three speed"]]},
+ care:["Close the fan lid and windows before folding","Clean the fan screen; check its small inline fuse if it goes dead","Inspect the sealant round each frame with the roof panels","Replacing a window: drill the screw holes oversize so the plastic can move, bed it on butyl tape, snug the screws without crushing it, and use a sealant rated for acrylic or polycarbonate","With a window out, check the roof core around the opening for damp or soft spots"],
+ watch:["Fine cracks radiating from the screw holes in a dome"],ideas:["Vent cover so the fan can run in rain","Rear window: a replacement bubble keeps the factory look and sheds water when folded. Flat polycarbonate is cheaper and tougher but sits level when folded, so its seal matters more","New shades: factory pull shades, or pleated shades cut to size"],
+ facts:[["Fan","12 V, three speed"],["Roof windows","two front, one large rear, tinted, with shades"],["Rear window","cracked and sealed; due for replacement"]]},
 frame:{n:"Frame and floor",s:["chassis","shell"],c:"doc",
  where:"Under everything.",
  how:"A powder-coated tubular steel frame carries a one-piece undercoated wood floor. Wheel wells are seamless polyethylene.",
@@ -603,7 +668,7 @@ const SCHED=[
 ["Yearly","Soap-test every LP joint; inspect pigtails and regulator","lp"],
 ["Yearly","Clean furnace and fridge burners and their outside vents","furnace"],
 ["Yearly","Frame, floor and underside inspection","frame"],
-["Before first frost","Drain tank and lines, bypass and drain the water heater, pump RV antifreeze through every tap including the outside shower","outshower"],
+["Before first frost","Winterize the water system. Full steps are in the Winterizing tab","freshtank"],
 ["By age","Tires at 5 to 6 years from the date code","tires"],
 ["By age","LP detector at 5 to 7 years; smoke and CO per their labels","detectors"],
 ["By age","LP cylinders requalified at 12 years","lp"]
@@ -675,6 +740,9 @@ const UP=[
 ["Season 2: off hookups","Portable panel port","An Anderson or SAE plug at the tongue lets the trailer sit in shade with a folding panel in the sun.","$20 plus panel","solar"],
 ["Season 2: off hookups","Small inverter, 300 to 1,000 W","Laptops, chargers, a CPAP. Not the microwave or Cool Cat.","$80–250","micro"],
 ["Season 2: off hookups","Soft-start on the Cool Cat","Lets a 2,000 W class generator start the air conditioner.","$250–300","coolcat"],
+["Interior and windows","Replace the rear roof window","Cracked and ageing. Price a factory or aftermarket bubble first; if it is over about $150 or unavailable, fit flat UV-coated polycarbonate, 3/16 to 1/4 in thick.","$40–200","vents"],
+["Interior and windows","New mattress, 54 × 80 in","Full XL size. Measure folded clearance before going thicker than the original 5 in. Foam is lighter; add slats or mesh under it.","$150–350","bed"],
+["Interior and windows","New roof window shades","Factory pull shades through Forest River parts, or cut-to-fit pleated shades and reflective inserts.","$30–150","vents"],
 ["Radio base","Dedicated radio feed and Powerpole block at the dinette","Clean, low-loss 12 V for the radio, separate from the fuse panel.","$60–100","battery"],
 ["Radio base","Solar disconnect and ferrites","Removes the most common HF noise sources while operating.","$30–50","solar"],
 ["Radio base","Mast mount on the tongue or deck rail","A steel anchor for a telescoping mast, with nothing on the folding roof.","$40–150","tongue"],
