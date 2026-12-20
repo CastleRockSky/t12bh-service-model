@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flagstaff T12BH service model</title>
-<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, a staged upgrade plan, specifications by model year and sources. Technical drawing style.">
+<meta name="claude:search" content="Interactive service model of a Forest River Flagstaff Hard Side T12BH A-frame folding camper with an aftermarket roof solar panel. Click parts on a floor plan and a side view that folds open and closed, switch between 12 volt, 120 volt, solar, propane, water, running gear and shell layers, and read how each component works, where it sits and how to maintain it. Includes a maintenance schedule, a staged upgrade plan, a ham radio and portable power plan, specifications by model year and sources. Technical drawing style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -131,13 +131,13 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
 <body>
 <div class="wrap">
 <header>
-  <h1><small>Forest River · Flagstaff Hard Side · A-frame folding camper</small>T12BH service model</h1>
+  <h1><small>2013 Forest River · Flagstaff Hard Side · A-frame folding camper</small>T12BH service model</h1>
   <div class="hfacts">
-    <span>Box <b>12 ft</b></span><span>Closed <b>19 ft 2 in × 60 in high</b></span><span>Dry <b>≈1,950–2,270 lb</b> by year</span><span>Built <b>2012–2018</b></span><span>Sleeps <b>4</b></span>
+    <span>Box <b>12 ft</b></span><span>Closed <b>19 ft 2 in × 60 in high</b></span><span>Dry <b>1,973 lb</b></span><span>Hitch <b>292 lb</b></span><span>Cargo <b>1,217 lb</b></span><span>Fresh <b>26 gal</b></span><span>Sleeps <b>4</b></span>
   </div>
 </header>
 
-<div class="note"><p><b>How to read this.</b> Layout and equipment come from Forest River's 2013 Flagstaff brochure and later spec listings. Forest River does not publish wiring or plumbing drawings for these campers, so line routes are schematic and some locations are marked "confirm on the trailer". Each part's card says which is which. Tell me the model year and what you find on the data plates and I can tighten it up.</p></div>
+<div class="note"><p><b>How to read this.</b> This is a 2013, so layout, weights and equipment come from Forest River's 2013 Flagstaff brochure. Forest River does not publish wiring or plumbing drawings for these campers, so line routes are schematic and some locations are marked "confirm on the trailer". Each part's card says which is which. Tell me what you find on the data plates and the solar controller and I can tighten it up.</p></div>
 
 <div class="main">
   <section class="sheet" aria-label="Drawings">
@@ -247,6 +247,7 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-t="sched">Maintenance schedule</button>
     <button role="tab" aria-selected="false" data-t="up">Upgrades</button>
+    <button role="tab" aria-selected="false" data-t="radio">Radio and power</button>
     <button role="tab" aria-selected="false" data-t="specs">Specs by year</button>
     <button role="tab" aria-selected="false" data-t="setup">Set-up and fold-down</button>
     <button role="tab" aria-selected="false" data-t="src">Sources and gaps</button>
@@ -264,10 +265,65 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
       <li><b>Anything heavy ahead of the axle.</b> Cargo capacity is only about 1,000 to 1,200 lb, and the deck, battery and propane all sit on the tongue.</li>
     </ul>
   </div>
+  <div class="pane" id="p-radio" hidden>
+    <p>Plan for using the camper as a POTA and field radio base, with a generator, a large Anker power station and a portable solar array that also travel in the truck without the trailer. Figures are typical values; check them against the manuals for the gear you buy.</p>
+    <h2>Power sources and what each should feed</h2>
+    <div class="tw"><table><thead><tr><th>Source</th><th>Best used for</th><th>Connects at</th><th>Watch for</th></tr></thead><tbody>
+      <tr><td><b>House battery</b></td><td>Radio on 12 V, lights, furnace blower, pump</td><td>Dedicated fused feed from the battery posts to the dinette</td><td>A 100 W HF radio pulls about 20 A on transmit. Lead-acid sags under that load; lithium holds voltage</td></tr>
+      <tr><td><b>Roof solar</b></td><td>Keeping the house battery up while parked or stored</td><td>Existing controller</td><td>Switch it off while operating if it puts noise on HF</td></tr>
+      <tr><td><b>Portable solar array</b></td><td>Charging the Anker, in the sun while the trailer sits in shade</td><td>The Anker's own solar input</td><td>Stay inside the Anker's input voltage and watt limits when wiring panels in series</td></tr>
+      <tr><td><b>Anker power station</b></td><td>Silent 120 V for the microwave, laptops and a radio power supply; the whole station when working from the truck</td><td>Shore inlet with a 30 A adapter, or directly at the operating table</td><td>Its 12 V socket is often limited to about 10 A, which is not enough for 100 W HF. Its inverter can add RF noise</td></tr>
+      <tr><td><b>Generator</b></td><td>Cool Cat, bulk recharging of the Anker and house battery</td><td>Shore inlet with a 30 A adapter</td><td>Engine and inverter noise on HF, carbon monoxide, fuel storage, quiet hours in parks</td></tr>
+    </tbody></table></div>
+    <div class="cols" style="margin-top:16px">
+      <div><h2>Radio power</h2><ul>
+        <li>Run the radio from the battery through its own fused pair of wires, not from the converter's fuse panel. The dinette is the closest seat to the tongue battery, so the run is short.</li>
+        <li>Fuse both leads close to the battery and end the run in a Powerpole distribution block under the dinette seat.</li>
+        <li>Rough budget for 100 W SSB: about 1 to 2 A listening, 20 A on voice peaks, 5 to 7 A averaged over a session. A 100 Ah lithium battery covers a long day.</li>
+        <li>Digital modes transmit continuously. Drop to 30 to 50 W and expect a similar average draw.</li>
+        <li>From the Anker, either use a 13.8 V supply on its AC outlet, or run a low-power radio from the 12 V port.</li>
+      </ul></div>
+      <div><h2>Keeping the noise down</h2><ul>
+        <li>Find the trailer's noise sources once: tune to a quiet band on battery power, then switch things on one at a time.</li>
+        <li>Usual offenders, in rough order: solar charge controller, converter charger, power station or generator inverter, LED lights, fridge and furnace control boards.</li>
+        <li>Fit a disconnect on the solar panel side of the controller and switch the converter breaker off while operating.</li>
+        <li>Clip-on mix 31 ferrites on the controller, converter and Anker leads, and a common-mode choke on the coax at the radio.</li>
+        <li>Put the generator as far away as the cord allows, downwind, with its exhaust pointing away from the trailer.</li>
+      </ul></div>
+      <div><h2>Antennas on an A-frame</h2><ul>
+        <li>Nothing fixed to the roof panels. They fold, they are thin laminate, and fiberglass is not a ground plane.</li>
+        <li>Mount to steel: a mast bracket on the tongue or the front deck rail, or a drive-on or hitch-receiver mast base.</li>
+        <li>A telescoping mast at the tongue holding one end of an end-fed wire suits most park activations and stows on the deck.</li>
+        <li>For a vertical, clamp it to the frame and lay out radials. Bond the mount to the frame with a short braid.</li>
+        <li>Bring coax in through a window pass-through panel or under the door seal with a flat jumper. If you fit a permanent entry, put it low in the box wall and seal it like any other penetration.</li>
+        <li>Disconnect the coax outside when lightning is about.</li>
+      </ul></div>
+      <div><h2>Generator and Anker into the trailer</h2><ul>
+        <li>Both plug into the shore inlet through an adapter, so the trailer sees them as a campground pedestal. Some larger Anker units have a 30 A RV outlet built in.</li>
+        <li>A 2,000 W class inverter generator runs everything except the Cool Cat reliably; add a soft-start for that.</li>
+        <li>Portable generators and power stations usually have a floating neutral. An EMS-type surge protector may refuse them until you fit a neutral-ground bonding plug.</li>
+        <li>When feeding the trailer from the Anker, switch the converter breaker off and run the fridge on propane. Otherwise the Anker spends its charge refilling the house battery.</li>
+        <li>Never run the generator on the deck or near an open window. Carry a spare CO detector battery.</li>
+      </ul></div>
+      <div><h2>Make it a kit that moves to the truck</h2><ul>
+        <li>Use one connector standard everywhere: Powerpoles for radio gear, an Anderson SB50 for high-current links at the tongue and in the truck bed.</li>
+        <li>Keep the radio, tuner, distribution block and coax in one case that works on the dinette table, a tailgate or a picnic table.</li>
+        <li>The Anker and portable panels are the truck's power system on their own. The trailer battery and roof solar stay with the trailer.</li>
+        <li>Charging the Anker from the truck's 12 V socket is slow, around 100 W. An alternator charger made for power stations is several times faster.</li>
+        <li>Give the truck its own antenna mount so deployment does not depend on the trailer.</li>
+      </ul></div>
+      <div><h2>Weight</h2><ul>
+        <li>This trailer has 1,217 lb of cargo capacity and a 292 lb dry hitch weight.</li>
+        <li>A generator, fuel, a large power station and panels can total 150 to 250 lb. Water in the tank is another 217 lb.</li>
+        <li>Carry the generator and Anker in the truck bed where you can. Anything on the front deck goes almost straight onto the hitch.</li>
+        <li>Weigh the tongue once with the trailer loaded for a radio trip.</li>
+      </ul></div>
+    </div>
+  </div>
   <div class="pane" id="p-specs" hidden>
     <p>Weights moved around over the production run. The sticker on the trailer (usually on the street side front corner or inside a cabinet door) overrides everything here.</p>
     <div class="tw"><table>
-      <thead><tr><th>Figure</th><th>2013 brochure</th><th>2015 listing</th><th>2016 listing</th><th>Dealer archive (late run)</th></tr></thead>
+      <thead><tr><th>Figure</th><th>2013 brochure (this trailer)</th><th>2015 listing</th><th>2016 listing</th><th>Dealer archive (late run)</th></tr></thead>
       <tbody>
         <tr><td>Dry weight</td><td class="n">1,973 lb</td><td class="n">1,943 lb</td><td class="n">2,142 lb</td><td class="n">2,267 lb</td></tr>
         <tr><td>Dry hitch weight</td><td class="n">292 lb</td><td class="n">268 lb</td><td class="n">273 lb</td><td class="n">307 lb</td></tr>
@@ -283,7 +339,7 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
         <tr><td>Converter</td><td class="n">35 A</td><td class="n">35 A</td><td class="n">35 A</td><td class="n">n/a</td></tr>
         <tr><td>Beds</td><td class="n">54×80, 45×80</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">54×80, 45×80</td></tr>
       </tbody></table></div>
-    <p style="margin-top:10px">The 2013 GVWR and the late-run cargo figure are my arithmetic (dry weight plus cargo, GVWR minus dry), not printed values. A front roof dormer was added during 2017; earlier trailers have a plain front roof panel.</p>
+    <p style="margin-top:10px">The 2013 GVWR and the late-run cargo figure are my arithmetic (dry weight plus cargo, GVWR minus dry), not printed values. A front roof dormer was added during 2017, so this 2013 has a plain front roof panel.</p>
   </div>
   <div class="pane" id="p-setup" hidden>
     <div class="cols">
@@ -316,7 +372,6 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
         <li><a href="https://www.forestriverinc.com/Images/ForestRiverOwnersManual-Flagstaff.pdf">Forest River Flagstaff camping trailer owner's manual (PDF)</a>. Too large for me to open here, so nothing on this page is quoted from it. Download it and keep it with the trailer.</li>
       </ul></div>
       <div><h2>Not confirmed for this trailer</h2><ul>
-        <li>Model year, and so the exact weights and whether it has the front dormer.</li>
         <li>Brand and model of the water heater, furnace, converter and water pump. Read the data plates and add them to each part's notes.</li>
         <li>Exact spots for the shore power inlet, water fill, city water inlet, outside shower, water pump, fresh tank and spare tire.</li>
         <li>Everything about the solar install: panel wattage, controller, wire size, fusing, roof entry point.</li>
@@ -338,28 +393,28 @@ solar:{n:"Solar panel (aftermarket)",s:["solar","dc","shell"],c:"you",
  how:"The panel makes DC whenever it sees light. A charge controller limits that to a safe charging voltage and feeds the battery on the tongue. It keeps charging while folded for travel or storage. Solar and the converter can charge the battery at the same time without conflict.",
  care:["Find the charge controller and read its label: PWM or MPPT, amp rating, and the battery type it is set to.","Find the fuse or breaker between controller and battery. If there is none, add one at the battery end sized to the wire.","Follow the cable from the panel to the controller. The roof panel swings about 40 degrees, so the cable needs a slack loop at the hinge and must not be pinched when folded.","Check every mount foot and the cable entry for cracked sealant twice a year. Use a non-sag sealant: the panel sits on a slope when open, and self-levelling sealant runs.","Check how the mounts are fixed. The roof is a thin fiberglass and foam laminate. Screws into the skin alone pull out; mounts should be bonded or backed.","Fold the camper and look at what touches the solar panel and its wiring."],
  watch:["Battery below about 13 V at midday in full sun with nothing running","Water stains or soft ceiling under a mount","Chafed insulation where the cable crosses the hinge","The front roof panel is heavier to lift than the rear: the lift assist is carrying the extra weight"],
- ideas:["Battery monitor with a shunt, so you see amps in and out","An SAE or Anderson port near the tongue for a portable panel when the trailer is parked in shade","MPPT controller if the current one is PWM","If you move to lithium, check the controller and converter both have a lithium profile"],
+ ideas:["Battery monitor with a shunt, so you see amps in and out","An SAE or Anderson port near the tongue for a portable panel when the trailer is parked in shade","MPPT controller if the current one is PWM","If you move to lithium, check the controller and converter both have a lithium profile","For radio work: a disconnect switch on the panel side of the controller. Charge controllers are a common source of HF noise"],
  facts:[["Panel watts","read the label on the back"],["Controller","unknown"],["Wire gauge","unknown"]]},
 battery:{n:"House battery",s:["dc","solar"],c:"typ",
  where:"In a battery box on the tongue, between the LP cylinders and the coupler. A battery box and wiring kit were standard; the dealer archive lists a group 27 battery.",
  how:"One 12 V deep-cycle battery runs the lights, water pump, furnace blower, fan, detectors, stereo, the control boards on the fridge and water heater, and the breakaway brake. It charges from three places: the converter on shore power, the tow vehicle through the 7-way plug, and the solar panel.",
  care:["Flooded battery: check water level monthly in season, top up with distilled water","Clean and tighten terminals; a loose ground causes most odd 12 V faults","Resting voltage tells you charge: about 12.7 V full, 12.2 V half, under 12.0 V is hurting it","Disconnect it in storage unless the solar is keeping it up. The LP detector and stereo draw power all the time"],
  watch:["Furnace fan runs but it will not light: battery voltage is too low","Battery case bulging or wet top: overcharging"],
- ideas:["Battery disconnect switch at the box","Second battery or a lithium swap if you camp without hookups","Mark polarity clearly. Reversed leads blow the converter's reverse-polarity fuses"],
+ ideas:["Battery disconnect switch at the box","Second battery or a lithium swap if you camp without hookups","Mark polarity clearly. Reversed leads blow the converter's reverse-polarity fuses","For radio work: a dedicated fused feed from the battery posts to a Powerpole block at the dinette, separate from the fuse panel"],
  facts:[["Type","12 V deep cycle, group 24 or 27"],["Breakaway brake","powered from this battery"]]},
 converter:{n:"Converter and fuse panel",s:["dc","ac"],c:"doc",
  where:"Under the rear-facing dinette seat next to the furnace, per the floor plan (CONV). The front of it shows in the seat base.",
  how:"This is the electrical centre. 120 V from the shore cord lands on its breakers and goes out to the air conditioner, microwave and outlets. Its charger section turns 120 V into about 13.6 V DC to run the 12 V circuits and charge the battery. Every 12 V circuit leaves through a blade fuse here.",
  care:["Keep the space around it clear; it needs airflow and its fan runs under load","Label each fuse and breaker with what it feeds the first time you trace them","Two larger fuses, usually 30 or 40 A and set apart, are reverse-polarity protection for the battery lead"],
  watch:["Lights dim on shore power and battery sits near 12 V: charger section has failed or a breaker is off","Lights only work on shore power: battery, its fuse, or the battery lead"],
- ideas:["Lithium-profile converter if you change battery chemistry","Add a few fused 12 V and USB outlets from a spare position"],
+ ideas:["Lithium-profile converter if you change battery chemistry","Add a few fused 12 V and USB outlets from a spare position","For radio work: switch its breaker off and run from the battery while operating. Converter chargers are noisy on HF"],
  facts:[["Rating","35 A with built-in charger"],["Shore service","30 A"],["Brand","check the label; often WFCO on these"]]},
 inlet:{n:"Shore power inlet and cord",s:["ac"],c:"typ",
  where:"Exterior wall, most likely street side toward the rear. The brochure lists a 30 A detachable cord with a storage bag but does not show the inlet.",
  how:"A 30 A, 120 V twist-lock cord feeds the breaker panel in the converter. On a household 15 A outlet with an adapter you have half the power: the Cool Cat alone is fine, the Cool Cat plus the microwave is not.",
  care:["Look at the cord blades and inlet pins for browning or pitting, the first sign of a hot connection","Twist the locking ring fully; a loose cord end overheats","Test the GFCI outlet monthly with its button"],
  watch:["Warm cord end","Breaker at the pedestal tripping when the air conditioner starts"],
- ideas:["Plug-in surge protector or EMS at the pedestal"],
+ ideas:["Plug-in surge protector or EMS at the pedestal","A generator or a large power station feeds the trailer through this same inlet with a 30 A adapter. See the Radio and power tab"],
  facts:[["Service","30 A, 120 V"],["Location","confirm on the trailer"]]},
 coolcat:{n:"Cool Cat heat pump",s:["ac"],c:"doc",
  where:"Floor-mounted in its own cabinet on the street side, between the bed and the sink. It breathes through grilles in the wall rather than sitting on the roof.",
@@ -423,7 +478,7 @@ freshtank:{n:"Fresh water tank and fill",s:["water"],c:"typ",
  care:["Sanitize each spring: a quarter cup of plain bleach per 15 gallons (about half a cup here), fill, run every tap until you smell it, leave four hours, drain and flush","Open the low-point drains and the tank drain for storage","Look at the tank straps and the tank bottom for road damage"],
  watch:["Pump runs with a full tank and no water: pickup line or strainer","Use a pressure regulator on city water; campground pressure can split fittings"],
  ideas:["Inline filter and a regulator kept on the hose"],
- facts:[["Capacity","26 gal in the spec table; 20 gal in the feature list and dealer archive"],["Fill and inlet location","confirm on the trailer"]]},
+ facts:[["Capacity","26 gal in the 2013 spec table (the same brochure's feature list says 20)"],["Fill and inlet location","confirm on the trailer"]]},
 pump:{n:"Water pump",s:["water","dc"],c:"typ",
  where:"Not shown on the plan. It will be close to the tank outlet, low down in the galley cabinet or a dinette seat base. Switch it on and follow the noise.",
  how:"A 12 V demand pump with a strainer on its inlet. It runs when pressure drops as a tap opens and stops when pressure is back. A check valve stops city water flowing backwards into the tank.",
@@ -452,7 +507,7 @@ grill:{n:"Outside grill and work table",s:["lp"],c:"doc",
 detectors:{n:"LP, CO and smoke detectors",s:["dc","lp"],c:"typ",
  where:"LP detector at floor level near the galley, hard-wired to 12 V. CO and smoke detectors higher up.",
  how:"Propane is heavier than air, so its detector sits low. It is wired straight to the battery and draws a little current all the time.",
- care:["Press the test button on each one before every trip","Read the date on the back. LP detectors last five to seven years, so the original is almost certainly expired on a 2012 to 2018 trailer"],
+ care:["Press the test button on each one before every trip","Read the date on the back. LP detectors last five to seven years, so the original in a 2013 is long expired unless it has been replaced"],
  watch:["LP detector chirping at night: often low battery voltage"],ideas:["Combined LP and CO unit when you replace it"],
  facts:[["LP detector life","5 to 7 years"]]},
 axle:{n:"Torsion axle and hubs",s:["chassis"],c:"doc",
@@ -486,7 +541,7 @@ tongue:{n:"Coupler, tongue jack and chains",s:["chassis"],c:"doc",
  how:"A 2 inch ball coupler, a 2,000 lb tongue jack with a swivel wheel, safety chains and the breakaway switch. The frame has mounting provision for a weight-distributing hitch.",
  care:["Grease the ball lightly and oil the coupler latch","Cross the safety chains under the coupler","Know the loaded tongue weight. Battery, propane and anything on the front deck all sit ahead of the axle. Aim for 10 to 15 percent of loaded trailer weight"],
  watch:["Coupler latch that will not close fully: wrong ball size or a worn latch"],ideas:["Tongue weight scale for a one-time check with the trailer loaded for a trip"],
- facts:[["Ball","2 in"],["Tongue jack","2,000 lb"],["Dry hitch weight","268 to 307 lb by year"]]},
+ facts:[["Ball","2 in"],["Tongue jack","2,000 lb"],["Dry hitch weight","292 lb (2013)"],["Cargo capacity","1,217 lb (2013)"]]},
 sevenway:{n:"7-way plug",s:["dc","chassis"],c:"doc",
  where:"On a pigtail at the coupler.",
  how:"Seven circuits between tow vehicle and trailer: ground, electric brake, tail and marker lights, left turn and stop, right turn and stop, a 12 V charge line to the house battery, and a reverse or auxiliary pin in the centre.",
@@ -620,6 +675,11 @@ const UP=[
 ["Season 2: off hookups","Portable panel port","An Anderson or SAE plug at the tongue lets the trailer sit in shade with a folding panel in the sun.","$20 plus panel","solar"],
 ["Season 2: off hookups","Small inverter, 300 to 1,000 W","Laptops, chargers, a CPAP. Not the microwave or Cool Cat.","$80–250","micro"],
 ["Season 2: off hookups","Soft-start on the Cool Cat","Lets a 2,000 W class generator start the air conditioner.","$250–300","coolcat"],
+["Radio base","Dedicated radio feed and Powerpole block at the dinette","Clean, low-loss 12 V for the radio, separate from the fuse panel.","$60–100","battery"],
+["Radio base","Solar disconnect and ferrites","Removes the most common HF noise sources while operating.","$30–50","solar"],
+["Radio base","Mast mount on the tongue or deck rail","A steel anchor for a telescoping mast, with nothing on the folding roof.","$40–150","tongue"],
+["Radio base","Coax pass-through","Window panel or a sealed low entry in the box wall.","$20–60","sidewalls"],
+["Radio base","Generator, Anker and portable array","Shared with the truck. See the Radio and power tab for how each connects.","varies","inlet"],
 ["Comfort, any time","Reflective window and roof-window inserts","A-frames gain and lose a lot of heat through the glazing.","$30","vents"],
 ["Comfort, any time","Vent cover over the roof fan","Run the fan in rain.","$40","vents"],
 ["Comfort, any time","Fridge vent fan","Helps an absorption fridge noticeably in hot weather.","$25","fridge"],
