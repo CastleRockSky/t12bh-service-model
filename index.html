@@ -357,44 +357,54 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
     </div>
   </div>
   <div class="pane" id="p-radio" hidden>
-    <p>Plan for using the camper as a POTA and field radio base, with a generator, a large Anker power station and a portable solar array that also travel in the truck without the trailer. Figures are typical values; check them against the manuals for the gear you buy.</p>
+    <p>Plan for using the camper as a POTA and field radio base, with a Starlink Mini, a generator, an Anker SOLIX C2000 Gen 2 power station (under consideration) and a portable solar array that also travel in the truck without the trailer. Figures are typical values; check them against the manuals for the gear you buy.</p>
     <h2>Power sources and what each should feed</h2>
     <div class="tw"><table><thead><tr><th>Source</th><th>Best used for</th><th>Connects at</th><th>Watch for</th></tr></thead><tbody>
       <tr><td><b>House battery</b></td><td>Radio on 12 V, lights, furnace blower, pump</td><td>Dedicated fused feed from the battery posts to the dinette</td><td>A 100 W HF radio pulls about 20 A on transmit. Lead-acid sags under that load; lithium holds voltage</td></tr>
       <tr><td><b>Roof solar</b></td><td>Keeping the house battery up while parked or stored</td><td>Existing controller</td><td>Switch it off while operating if it puts noise on HF</td></tr>
       <tr><td><b>Portable solar array</b></td><td>Charging the Anker, in the sun while the trailer sits in shade</td><td>The Anker's own solar input</td><td>Stay inside the Anker's input voltage and watt limits when wiring panels in series</td></tr>
-      <tr><td><b>Anker power station</b></td><td>Silent 120 V for the microwave, laptops, Starlink and a radio power supply; the whole station when working from the truck</td><td>Shore inlet with a 30 A adapter, or directly at the operating table</td><td>Its 12 V socket is often limited to about 10 A, which is not enough for 100 W HF. Its inverter can add RF noise</td></tr>
+      <tr><td><b>Anker power station</b></td><td>Silent 120 V for the microwave, laptops, Starlink and a radio power supply; the whole station when working from the truck</td><td>The trailer's shore cord plugs straight into the C2000's 30 A RV outlet; or use it directly at the operating table</td><td>Its 12 V socket is limited to 10 A, which is not enough for 100 W HF. Its inverter can add RF noise</td></tr>
       <tr><td><b>Generator</b></td><td>Cool Cat, bulk recharging of the Anker and house battery</td><td>Shore inlet with a 30 A adapter</td><td>Engine and inverter noise on HF, carbon monoxide, fuel storage, quiet hours in parks</td></tr>
     </tbody></table></div>
     <h2 style="margin-top:18px">Daily energy budget off hookups</h2>
     <p>A working day at a park or a deployment, with the air conditioner and microwave left out because they only make sense on the generator or shore power. Watts are typical figures; measure yours with the battery monitor.</p>
     <div class="tw"><table><thead><tr><th>Load</th><th>Typical draw</th><th>Hours</th><th>Energy per day</th><th>Notes</th></tr></thead><tbody>
-      <tr><td><b>Starlink Mini</b></td><td class="n">25–40 W</td><td class="n">8</td><td class="n">≈ 240 Wh</td><td>Runs on DC, so it can skip the inverter</td></tr>
-      <tr><td><b>Starlink Standard</b> (instead of Mini)</td><td class="n">75–100 W</td><td class="n">8</td><td class="n">≈ 700 Wh</td><td>AC power supply. Left on around the clock it uses about 2,000 Wh</td></tr>
+      <tr><td><b>Starlink Mini</b></td><td class="n">25–40 W</td><td class="n">8</td><td class="n">≈ 240 Wh</td><td>Runs on DC, so it can skip the inverter. Around the clock it would use about 700 Wh</td></tr>
       <tr><td>HF radio, 100 W, mixed listening and transmitting</td><td class="n">≈ 80 W average</td><td class="n">4</td><td class="n">≈ 320 Wh</td><td>About 20 A on transmit peaks</td></tr>
       <tr><td>Laptop</td><td class="n">45 W</td><td class="n">4</td><td class="n">≈ 180 Wh</td><td></td></tr>
       <tr><td>Furnace blower on a cold night</td><td class="n">≈ 40 W running</td><td class="n">4 of 8</td><td class="n">≈ 160 Wh</td><td>Zero in mild weather</td></tr>
       <tr><td>Lights, pump, detectors, fridge controls</td><td class="n">small</td><td class="n">—</td><td class="n">≈ 100 Wh</td><td>Fridge on propane</td></tr>
-      <tr><td><b>Total with the Mini</b></td><td></td><td></td><td class="n"><b>≈ 1,000 Wh</b></td><td></td></tr>
-      <tr><td><b>Total with the Standard dish</b></td><td></td><td></td><td class="n"><b>≈ 1,450 Wh</b></td><td></td></tr>
+      <tr><td><b>Total</b></td><td></td><td></td><td class="n"><b>≈ 1,000 Wh</b></td><td></td></tr>
     </tbody></table></div>
     <div class="tw" style="margin-top:12px"><table><thead><tr><th>Supply</th><th>What it holds or makes</th><th>Against a 1,000 Wh day</th></tr></thead><tbody>
       <tr><td>100 Ah lithium house battery</td><td class="n">≈ 1,280 Wh usable</td><td>About one day</td></tr>
       <tr><td>Group 27 lead-acid house battery</td><td class="n">≈ 500–600 Wh usable</td><td>About half a day</td></tr>
-      <tr><td>Anker power station</td><td class="n">its rated Wh, less about 10–15% on AC</td><td>A 2,000 Wh unit covers nearly two days</td></tr>
+      <tr><td>Anker C2000 Gen 2</td><td class="n">2,048 Wh; about 1,750 Wh through the inverter</td><td>Nearly two days on its own</td></tr>
       <tr><td>Roof panel, per 100 W</td><td class="n">≈ 300–500 Wh a sunny day</td><td>A third to a half</td></tr>
       <tr><td>Portable array, per 200 W</td><td class="n">≈ 600–1,000 Wh a sunny day</td><td>Most of it, if kept aimed</td></tr>
-      <tr><td>Generator, 2,000 W class</td><td class="n">limited by the charger it feeds</td><td>An hour or two refills the day's use through a fast charger</td></tr>
+      <tr><td>Generator, 2,000 W class</td><td class="n">limited by the charger it feeds</td><td>The C2000 accepts up to 1,800 W, so about an hour replaces a day's use</td></tr>
     </tbody></table></div>
     <div class="cols" style="margin-top:16px">
       <div><h2>Starlink</h2><ul>
         <li>It is likely to be the biggest steady load in the station, because it runs all the time it is on. Switch it off overnight or use its sleep schedule.</li>
-        <li>The Mini uses about a third of the Standard dish's power and takes DC directly, through a USB-C power delivery source of 100 W or a 12 V step-up cable made for it.</li>
-        <li>The Standard dish needs AC, so every watt also pays the inverter's losses.</li>
+        <li>The Mini takes DC directly. Feed it from a USB-C power delivery port of 100 W on the Anker with a USB-C to Mini cable, or from the house battery with a 12 V step-up cable made for it. Either way it skips the inverter.</li>
+        <li>Its supplied AC adapter also works, at the cost of inverter losses.</li>
         <li>Snow-melt mode raises the draw sharply. Turn it off unless you need it.</li>
         <li>Do not mount it on the folding roof. Use a ground stand, or a pole on the tongue or deck rail, with a clear view of the sky.</li>
         <li>Bring its cable in through the same pass-through as the coax.</li>
         <li>Include its power supply and router in the noise hunt, and keep the dish and its cable away from the HF antenna and feed line.</li>
+      </ul></div>
+      <div><h2>Anker C2000 Gen 2 in this setup</h2>
+        <dl class="facts" style="margin-bottom:8px"><dt>Capacity</dt><dd>2,048 Wh LiFePO4</dd><dt>AC output</dt><dd>2,400 W continuous</dd><dt>RV outlet</dt><dd>TT-30R, plus five 20 A outlets</dd><dt>12 V socket</dt><dd>10 A</dd><dt>Solar input</dt><dd>up to 800 W, 11–60 V, XT-60</dd><dt>AC charging</dt><dd>up to 1,800 W, about 90 min</dd><dt>Weight</dt><dd>about 42 lb</dd></dl>
+        <ul>
+        <li>Figures are from published reviews of the unit. Confirm them on Anker's spec sheet before buying.</li>
+        <li>The trailer's 30 A cord plugs straight into the RV outlet. The limit is 2,400 W, not the 3,600 W of a campground pedestal.</li>
+        <li>It will run the Cool Cat, but only for roughly an hour and a half from full. Treat air conditioning as a generator or shore power job.</li>
+        <li>The microwave is fine. Not the microwave and the Cool Cat together.</li>
+        <li>For 100 W HF, use a 13.8 V supply on an AC outlet or run the radio from the house battery. The 10 A socket suits a low-power radio.</li>
+        <li>Portable panels in series must stay under 60 V open-circuit on a cold morning. Two 100 or 200 W panels of the usual 12 V type in series fit; three do not.</li>
+        <li>A 2,000 W class generator cannot hold an 1,800 W charge rate comfortably. Turn the Anker's AC charging rate down to about 1,200 to 1,400 W.</li>
+        <li>A second battery pack can be added later if two days is not enough.</li>
       </ul></div>
       <div><h2>Radio power</h2><ul>
         <li>Run the radio from the battery through its own fused pair of wires, not from the converter's fuse panel. The dinette is the closest seat to the tongue battery, so the run is short.</li>
@@ -419,7 +429,7 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
         <li>Disconnect the coax outside when lightning is about.</li>
       </ul></div>
       <div><h2>Generator and Anker into the trailer</h2><ul>
-        <li>Both plug into the shore inlet through an adapter, so the trailer sees them as a campground pedestal. Some larger Anker units have a 30 A RV outlet built in.</li>
+        <li>Both feed the shore inlet, so the trailer sees them as a campground pedestal. The C2000 has a 30 A RV outlet; most 2,000 W generators need a 30 A adapter.</li>
         <li>A 2,000 W class inverter generator runs everything except the Cool Cat reliably; add a soft-start for that.</li>
         <li>Portable generators and power stations usually have a floating neutral. An EMS-type surge protector may refuse them until you fit a neutral-ground bonding plug.</li>
         <li>When feeding the trailer from the Anker, switch the converter breaker off and run the fridge on propane. Otherwise the Anker spends its charge refilling the house battery.</li>
@@ -434,7 +444,7 @@ td button.lk{background:none;border:0;padding:0;color:var(--accent);text-decorat
       </ul></div>
       <div><h2>Weight</h2><ul>
         <li>This trailer has 1,131 lb of cargo capacity and a 273 lb dry hitch weight.</li>
-        <li>A generator, fuel, a large power station and panels can total 150 to 250 lb. Water in the tank is another 217 lb.</li>
+        <li>The C2000 is about 42 lb and a 2,000 W class generator about 45 to 50 lb. With fuel and panels the kit comes to roughly 130 to 180 lb. Water in the tank is another 217 lb.</li>
         <li>The generator and Anker can ride in the tow vehicle, which takes them off the trailer's cargo and hitch weight. They then count against the truck's payload, along with the trailer's tongue weight and everyone aboard.</li>
         <li>Anything on the front deck goes almost straight onto the hitch.</li>
         <li>Weigh the tongue once with the trailer loaded for a radio trip.</li>
@@ -807,7 +817,7 @@ const UP=[
 ["Radio base","Solar disconnect and ferrites","Removes the most common HF noise sources while operating.","$30–50","solar"],
 ["Radio base","Mast mount on the tongue or deck rail","A steel anchor for a telescoping mast, with nothing on the folding roof.","$40–150","tongue"],
 ["Radio base","Coax pass-through","Window panel or a sealed low entry in the box wall.","$20–60","sidewalls"],
-["Radio base","Generator, Anker and portable array","Shared with the truck. See the Radio and power tab for how each connects.","varies","inlet"],
+["Radio base","Generator, Anker C2000 Gen 2 and portable array","Shared with the truck. See the Radio and power tab for how each connects.","varies","inlet"],
 ["Comfort, any time","Reflective window and roof-window inserts","A-frames gain and lose a lot of heat through the glazing.","$30","vents"],
 ["Comfort, any time","Vent cover over the roof fan","Run the fan in rain.","$40","vents"],
 ["Comfort, any time","Fridge vent fan","Helps an absorption fridge noticeably in hot weather.","$25","fridge"],
